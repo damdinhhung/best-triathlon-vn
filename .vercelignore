@@ -1,0 +1,9 @@
+# Không upload secrets, dữ liệu sync và file build local khi chạy `vercel --prod`
+.env*
+.next
+node_modules
+*.log
+*.out
+sync-delta-plan*.json
+sync_state_*.json
+old_data
