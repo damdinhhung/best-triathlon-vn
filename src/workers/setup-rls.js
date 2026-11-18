@@ -1,7 +1,7 @@
 const { Client } = require('pg');
 require('dotenv').config({ path: '.env.local' });
 
-const connectionString = `postgresql://postgres:Nghianguyen%40123@db.rztpyfbhnpussqkxqjom.supabase.co:5432/postgres`;
+const connectionString = process.env.DATABASE_URL;
 
 const sql = `
   -- Cho phép SELECT public cho bảng athletes
