@@ -14,7 +14,11 @@ async function getRaces(q?: string) {
     query = query.ilike('race_name', `%${q}%`);
   }
 
-  const { data } = await query.order('race_year', { ascending: false }).order('race_name');
+  // Giải mới nhất lên đầu; giải chưa có ngày xếp cuối năm của nó
+  const { data } = await query
+    .order('race_year', { ascending: false })
+    .order('event_date', { ascending: false, nullsFirst: false })
+    .order('race_name');
 
   // Get result counts per race
   const races = data || [];
@@ -31,6 +35,13 @@ async function getRaces(q?: string) {
   );
 
   return racesWithCounts;
+}
+
+// event_date là chuỗi 'YYYY-MM-DD' — tách chuỗi thay vì new Date() để không bị lệch ngày theo múi giờ
+function formatEventDate(eventDate?: string | null) {
+  if (!eventDate) return null;
+  const [y, m, d] = eventDate.slice(0, 10).split('-');
+  return `${d}/${m}/${y}`;
 }
 
 export default async function RacesPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
@@ -116,6 +127,12 @@ export default async function RacesPage({ searchParams }: { searchParams: Promis
                     </div>
                   </div>
                   <div className="flex items-center gap-4 mt-3 text-xs text-gray-500">
+                    {formatEventDate(race.event_date) && (
+                      <span className="flex items-center gap-1">
+                        <Calendar size={13} />
+                        {formatEventDate(race.event_date)}
+                      </span>
+                    )}
                     <span className="flex items-center gap-1">
                       <Users size={13} />
                       {race.athlete_count} VĐV

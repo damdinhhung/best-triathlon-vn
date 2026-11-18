@@ -267,7 +267,8 @@ async function apply() {
           race_year: plan.year,
           brand: 'Ironman',
           ironman_event_id: race.ironman_event_id,
-          distance_type: race.distance_type
+          distance_type: race.distance_type,
+          event_date: race.event_date ? race.event_date.slice(0, 10) : null
         }).select('id').single();
         if (error) { log(`  ERROR inserting race ${race.race_name}: ${error.message}`); failedRows++; continue; }
         raceId = data.id;

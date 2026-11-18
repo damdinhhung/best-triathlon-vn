@@ -164,7 +164,8 @@ async function syncDetailedResultsForYear(supabase, log, year) {
             race_year: year,
             brand: 'Ironman',
             ironman_event_id: eventId,
-            distance_type: distanceType
+            distance_type: distanceType,
+            event_date: res.wtc_eventdate ? res.wtc_eventdate.slice(0, 10) : null
           }).select().single();
           raceId = newRace?.id;
         }
