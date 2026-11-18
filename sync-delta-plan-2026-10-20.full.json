@@ -1,0 +1,1224 @@
+{
+  "year": 2026,
+  "scannedAt": "2026-10-20T05:58:36.550Z",
+  "scanned": 754,
+  "failed": [],
+  "newResults": [
+    {
+      "athlete": {
+        "contact_id": "8D7024C5-095A-486E-A880-6354F360B067",
+        "athlete_id": "031d2309-6e55-4c5a-88fc-b0e2f05682e4",
+        "full_name": "My Nguyen Thi Tra",
+        "country_code": "VN",
+        "gender": "F"
+      },
+      "race": {
+        "ironman_event_id": "d168bf62-9088-4d48-b46a-9c6f968f24da",
+        "race_name": "2026 IRONMAN World Championship",
+        "event_date": "2026-10-10T00:00:00Z",
+        "distance_type": "140.6",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "00bd8498-c6b5-4fac-927d-463e1fc658db",
+        "time_converted": "11:11:14",
+        "time_in_seconds": 40274,
+        "status": "FINISHER",
+        "points": 3929,
+        "age_group": "F30-34",
+        "age_group_rank": 49,
+        "gender_rank": 219,
+        "swim_time": "1:05:07",
+        "bike_time": "5:49:29",
+        "run_time": "4:05:39",
+        "t1_time": "0:05:50",
+        "t2_time": "0:05:09",
+        "swim_rank": 13,
+        "bike_rank": 44,
+        "run_rank": 49
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "4DD34017-672B-4B39-9AEE-92D800449EFD",
+        "athlete_id": "0988e2e4-17f2-4ae7-ad64-b47450de2294",
+        "full_name": "Nguyen Thi Nguyet",
+        "country_code": "VN",
+        "gender": "F"
+      },
+      "race": {
+        "ironman_event_id": "d168bf62-9088-4d48-b46a-9c6f968f24da",
+        "race_name": "2026 IRONMAN World Championship",
+        "event_date": "2026-10-10T00:00:00Z",
+        "distance_type": "140.6",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "0e8771a4-273b-4417-b1d2-363f4f44bc29",
+        "time_converted": "13:05:53",
+        "time_in_seconds": 47153,
+        "status": "FINISHER",
+        "points": 2913,
+        "age_group": "F50-54",
+        "age_group_rank": 55,
+        "gender_rank": 466,
+        "swim_time": "1:56:46",
+        "bike_time": "6:26:50",
+        "run_time": "4:18:24",
+        "t1_time": "0:07:26",
+        "t2_time": "0:16:28",
+        "swim_rank": 75,
+        "bike_rank": 68,
+        "run_rank": 55
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "21C5CB64-2800-4399-ACB4-DD22250B122B",
+        "athlete_id": "022e6f6a-92b5-4f1f-ad78-7a81523cd1f3",
+        "full_name": "Eric Hùng Nguyễn",
+        "country_code": "VN",
+        "gender": "M"
+      },
+      "race": {
+        "ironman_event_id": "29e186db-f6bc-4393-93cd-992737521f2a",
+        "race_name": "2026 IRONMAN Italy Emilia Romagna",
+        "event_date": "2026-09-19T00:00:00Z",
+        "distance_type": "140.6",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "89c2fdc4-912b-43b9-a169-7b148c2ce214",
+        "time_converted": "12:13:15",
+        "time_in_seconds": 43995,
+        "status": "FINISHER",
+        "points": 2498,
+        "age_group": "M45-49",
+        "age_group_rank": 168,
+        "gender_rank": 1361,
+        "swim_time": "1:36:00",
+        "bike_time": "6:06:43",
+        "run_time": "4:17:18",
+        "t1_time": "0:07:14",
+        "t2_time": "0:06:00",
+        "swim_rank": 246,
+        "bike_rank": 209,
+        "run_rank": 168
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "570A99A3-2ED5-4AAB-8F60-0FB579803D27",
+        "athlete_id": "ee424fc3-1c10-4c83-a441-11aa456f956a",
+        "full_name": "Vuong Bao Long",
+        "country_code": "VN",
+        "gender": "M"
+      },
+      "race": {
+        "ironman_event_id": "0122afc0-ade5-44d5-991e-86f0fd4dec30",
+        "race_name": "2026 IRONMAN California",
+        "event_date": "2026-10-18T00:00:00Z",
+        "distance_type": "140.6",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "1976dce3-de8f-4154-a7b6-cd1cd89b7c21",
+        "time_converted": "10:09:52",
+        "time_in_seconds": 36592,
+        "status": "FINISHER",
+        "points": 4323,
+        "age_group": "M50-54",
+        "age_group_rank": 9,
+        "gender_rank": 200,
+        "swim_time": "0:51:35",
+        "bike_time": "5:23:30",
+        "run_time": "3:43:37",
+        "t1_time": "0:07:00",
+        "t2_time": "0:04:11",
+        "swim_rank": 33,
+        "bike_rank": 21,
+        "run_rank": 9
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "DF6F0C9F-4B98-4A07-9ED8-724758BAB8BE",
+        "athlete_id": "4c6c73ac-3c1f-4169-a121-1ebf44277908",
+        "full_name": "Tuan Dang Quoc",
+        "country_code": "VN",
+        "gender": "M"
+      },
+      "race": {
+        "ironman_event_id": "d168bf62-9088-4d48-b46a-9c6f968f24da",
+        "race_name": "2026 IRONMAN World Championship",
+        "event_date": "2026-10-10T00:00:00Z",
+        "distance_type": "140.6",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "92751230-8968-45b7-b863-93725cd507f3",
+        "time_converted": "10:39:46",
+        "time_in_seconds": 38386,
+        "status": "FINISHER",
+        "points": 3572,
+        "age_group": "M40-44",
+        "age_group_rank": 133,
+        "gender_rank": 792,
+        "swim_time": "1:21:23",
+        "bike_time": "5:31:45",
+        "run_time": "3:37:59",
+        "t1_time": "0:05:01",
+        "t2_time": "0:03:38",
+        "swim_rank": 151,
+        "bike_rank": 153,
+        "run_rank": 133
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "D30E53BF-B2BA-4339-97AB-9AF1A123414C",
+        "athlete_id": null,
+        "full_name": "HOANG THI LANH",
+        "country_code": "VN",
+        "gender": "F"
+      },
+      "race": {
+        "ironman_event_id": "0418e60d-ca78-4f73-a2c2-76816190d293",
+        "race_name": "2026 IRONMAN Vietnam",
+        "event_date": "2026-05-10T00:00:00Z",
+        "distance_type": "140.6",
+        "in_db": true
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "10192c1e-df1d-43a3-bd5f-b5ec9c92dcbe",
+        "time_converted": "11:07:21",
+        "time_in_seconds": 40041,
+        "status": "FINISHER",
+        "points": 4754,
+        "age_group": "F45-49",
+        "age_group_rank": 2,
+        "gender_rank": 11,
+        "swim_time": "1:17:31",
+        "bike_time": "5:44:32",
+        "run_time": "3:58:19",
+        "t1_time": "0:03:03",
+        "t2_time": "0:03:57",
+        "swim_rank": 3,
+        "bike_rank": 2,
+        "run_rank": 2
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "09D41BED-DB1D-4D17-BA4A-238768F07EE5",
+        "athlete_id": "77f2e211-ac24-45da-bab2-c4a73538c386",
+        "full_name": "Le Nhat Tai",
+        "country_code": "VN",
+        "gender": "M"
+      },
+      "race": {
+        "ironman_event_id": "d168bf62-9088-4d48-b46a-9c6f968f24da",
+        "race_name": "2026 IRONMAN World Championship",
+        "event_date": "2026-10-10T00:00:00Z",
+        "distance_type": "140.6",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "1dc2c68d-ac3c-4ebb-b7fc-0efd83c5f4e9",
+        "time_converted": "10:19:23",
+        "time_in_seconds": 37163,
+        "status": "FINISHER",
+        "points": 3814,
+        "age_group": "M35-39",
+        "age_group_rank": 125,
+        "gender_rank": 660,
+        "swim_time": "1:07:24",
+        "bike_time": "5:12:56",
+        "run_time": "3:49:15",
+        "t1_time": "0:05:39",
+        "t2_time": "0:04:10",
+        "swim_rank": 88,
+        "bike_rank": 115,
+        "run_rank": 125
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "FE2C84A7-D309-F011-BAE2-0022480A7385",
+        "athlete_id": "e486e0fb-220e-4093-8df4-cab283e73c54",
+        "full_name": "Tâm Đỗ",
+        "country_code": "VN",
+        "gender": "F"
+      },
+      "race": {
+        "ironman_event_id": "8a9bbc14-135d-4787-add9-431a7bd745f8",
+        "race_name": "2026 IRONMAN 70.3 World Championship - Women",
+        "event_date": "2026-09-12T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "a7f0b105-a370-4d95-b332-21c3b3c2d668",
+        "time_converted": null,
+        "time_in_seconds": 0,
+        "status": "DNF",
+        "points": 0,
+        "age_group": "F60-64",
+        "age_group_rank": 99999,
+        "gender_rank": 99999,
+        "swim_time": "1:07:30",
+        "bike_time": "5:11:51",
+        "run_time": null,
+        "t1_time": "0:10:36",
+        "t2_time": "0:47:09",
+        "swim_rank": 99999,
+        "bike_rank": 99999,
+        "run_rank": 99999
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "EC9E4663-5E51-4F72-BE96-A36FDEA9BFA3",
+        "athlete_id": null,
+        "full_name": "Bao Nguyen",
+        "country_code": "VN",
+        "gender": "M"
+      },
+      "race": {
+        "ironman_event_id": "0418e60d-ca78-4f73-a2c2-76816190d293",
+        "race_name": "2026 IRONMAN Vietnam",
+        "event_date": "2026-05-10T00:00:00Z",
+        "distance_type": "140.6",
+        "in_db": true
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "5cb37f4d-4005-4dfb-9177-3d09064cf3e2",
+        "time_converted": "16:28:25",
+        "time_in_seconds": 59305,
+        "status": "FINISHER",
+        "points": 2174,
+        "age_group": "M65-69",
+        "age_group_rank": 6,
+        "gender_rank": 578,
+        "swim_time": "1:26:38",
+        "bike_time": "7:20:11",
+        "run_time": "7:10:17",
+        "t1_time": "0:14:23",
+        "t2_time": "0:16:56",
+        "swim_rank": 4,
+        "bike_rank": 6,
+        "run_rank": 6
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "D0ABB70B-F6BE-ED11-83FF-000D3A31440B",
+        "athlete_id": "8b5d3f60-59f8-43b6-b30c-55f73c887407",
+        "full_name": "Andrei Sharapko",
+        "country_code": "VN",
+        "gender": "M"
+      },
+      "race": {
+        "ironman_event_id": "b753115b-701a-420d-8e61-b6c642333303",
+        "race_name": "2026 IRONMAN 70.3 World Championship - Men",
+        "event_date": "2026-09-13T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "16bee1d9-be3d-4dc8-bc80-8259dd1e543c",
+        "time_converted": "5:04:19",
+        "time_in_seconds": 18259,
+        "status": "FINISHER",
+        "points": 2856,
+        "age_group": "M40-44",
+        "age_group_rank": 91,
+        "gender_rank": 609,
+        "swim_time": "0:36:41",
+        "bike_time": "2:51:03",
+        "run_time": "1:27:55",
+        "t1_time": "0:04:18",
+        "t2_time": "0:04:22",
+        "swim_rank": 282,
+        "bike_rank": 100,
+        "run_rank": 91
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "BF026735-313E-F111-88B4-002248046EC8",
+        "athlete_id": null,
+        "full_name": "Phuong Vy Le",
+        "country_code": "VN",
+        "gender": "F"
+      },
+      "race": {
+        "ironman_event_id": "0418e60d-ca78-4f73-a2c2-76816190d293",
+        "race_name": "2026 IRONMAN Vietnam",
+        "event_date": "2026-05-10T00:00:00Z",
+        "distance_type": "140.6",
+        "in_db": true
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "14509737-edd2-4ac9-a820-66bb3146f36f",
+        "time_converted": "12:37:53",
+        "time_in_seconds": 45473,
+        "status": "FINISHER",
+        "points": 3112,
+        "age_group": "F30-34",
+        "age_group_rank": 7,
+        "gender_rank": 36,
+        "swim_time": "1:32:44",
+        "bike_time": "6:04:16",
+        "run_time": "4:50:05",
+        "t1_time": "0:06:07",
+        "t2_time": "0:04:40",
+        "swim_rank": 10,
+        "bike_rank": 8,
+        "run_rank": 7
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "8BEDD64B-44C5-F011-BBD3-000D3A3173B5",
+        "athlete_id": null,
+        "full_name": "Tatiana Volk",
+        "country_code": "VN",
+        "gender": "F"
+      },
+      "race": {
+        "ironman_event_id": "5f10d621-7a4a-42f1-b453-e22337f4b704",
+        "race_name": "2026 IRONMAN 70.3 Da Nang",
+        "event_date": "2026-05-10T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": true
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "79bf2edc-19aa-4fe1-9ba9-c08f961bd16b",
+        "time_converted": "5:49:29",
+        "time_in_seconds": 20969,
+        "status": "FINISHER",
+        "points": 2717,
+        "age_group": "F40-44",
+        "age_group_rank": 6,
+        "gender_rank": 37,
+        "swim_time": "0:42:17",
+        "bike_time": "2:57:16",
+        "run_time": "1:54:40",
+        "t1_time": "0:07:36",
+        "t2_time": "0:07:41",
+        "swim_rank": 13,
+        "bike_rank": 14,
+        "run_rank": 6
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "EF80EF79-9F01-F111-8406-0022480B35B6",
+        "athlete_id": null,
+        "full_name": "Tạ Thị Linh",
+        "country_code": "VN",
+        "gender": "F"
+      },
+      "race": {
+        "ironman_event_id": "5f10d621-7a4a-42f1-b453-e22337f4b704",
+        "race_name": "2026 IRONMAN 70.3 Da Nang",
+        "event_date": "2026-05-10T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": true
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "d267e6df-0eb4-4c6c-9243-1960c63b82ce",
+        "time_converted": "5:31:49",
+        "time_in_seconds": 19909,
+        "status": "FINISHER",
+        "points": 2748,
+        "age_group": "F35-39",
+        "age_group_rank": 10,
+        "gender_rank": 24,
+        "swim_time": "0:42:24",
+        "bike_time": "2:51:01",
+        "run_time": "1:47:55",
+        "t1_time": "0:05:48",
+        "t2_time": "0:04:42",
+        "swim_rank": 22,
+        "bike_rank": 15,
+        "run_rank": 10
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "815BA53E-AB36-47B3-94AE-769FA658F078",
+        "athlete_id": null,
+        "full_name": "Vương Thuỳ",
+        "country_code": "VN",
+        "gender": "F"
+      },
+      "race": {
+        "ironman_event_id": "5f10d621-7a4a-42f1-b453-e22337f4b704",
+        "race_name": "2026 IRONMAN 70.3 Da Nang",
+        "event_date": "2026-05-10T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": true
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "df16161c-1b42-4087-9b1a-a42ccf90a77e",
+        "time_converted": "5:53:04",
+        "time_in_seconds": 21184,
+        "status": "FINISHER",
+        "points": 2652,
+        "age_group": "F40-44",
+        "age_group_rank": 7,
+        "gender_rank": 42,
+        "swim_time": "0:46:29",
+        "bike_time": "2:47:22",
+        "run_time": "2:09:01",
+        "t1_time": "0:04:13",
+        "t2_time": "0:05:59",
+        "swim_rank": 25,
+        "bike_rank": 8,
+        "run_rank": 7
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "DF2234CE-15BD-42DD-AD44-AAD416872FC2",
+        "athlete_id": null,
+        "full_name": "Aleksandra Grafova",
+        "country_code": "VN",
+        "gender": "F"
+      },
+      "race": {
+        "ironman_event_id": "8a9bbc14-135d-4787-add9-431a7bd745f8",
+        "race_name": "2026 IRONMAN 70.3 World Championship - Women",
+        "event_date": "2026-09-12T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "3659e08b-251f-4d3c-b959-85239f51e3c7",
+        "time_converted": "5:44:40",
+        "time_in_seconds": 20680,
+        "status": "FINISHER",
+        "points": 2620,
+        "age_group": "F35-39",
+        "age_group_rank": 61,
+        "gender_rank": 455,
+        "swim_time": "0:40:15",
+        "bike_time": "3:15:11",
+        "run_time": "1:41:33",
+        "t1_time": "0:03:37",
+        "t2_time": "0:04:05",
+        "swim_rank": 189,
+        "bike_rank": 60,
+        "run_rank": 61
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "BC118EBD-D268-4F10-BA06-4E11C2A77CB3",
+        "athlete_id": "b6219fa4-4adf-4ca4-9c66-2b6e4b7a8bda",
+        "full_name": "Nha Lu Thanh",
+        "country_code": "VN",
+        "gender": "M"
+      },
+      "race": {
+        "ironman_event_id": "56b752ae-852b-43b3-95fa-43b436e7aa0d",
+        "race_name": "2026 IRONMAN 70.3 Dali",
+        "event_date": "2026-09-13T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "10dbdd65-10ae-41a6-88cb-71f76430e2bc",
+        "time_converted": "5:49:57",
+        "time_in_seconds": 20997,
+        "status": "FINISHER",
+        "points": 1781,
+        "age_group": "M45-49",
+        "age_group_rank": 34,
+        "gender_rank": 241,
+        "swim_time": "0:49:08",
+        "bike_time": "2:38:51",
+        "run_time": "2:05:00",
+        "t1_time": "0:11:04",
+        "t2_time": "0:05:55",
+        "swim_rank": 53,
+        "bike_rank": 41,
+        "run_rank": 34
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "6C5E9F84-EAA0-F011-BBD3-000D3A5B50BA",
+        "athlete_id": "1e0ec696-c87d-47bc-84ff-f3137dffc7d9",
+        "full_name": "PHAN THAI VUONG",
+        "country_code": "VN",
+        "gender": "M"
+      },
+      "race": {
+        "ironman_event_id": "389379d7-4d81-45fc-a8f7-ddf825780d2c",
+        "race_name": "2026 IRONMAN Japan South Hokkaido",
+        "event_date": "2026-09-13T00:00:00Z",
+        "distance_type": "140.6",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "a05e0734-aa16-41e4-97fe-ab5dc659fb0e",
+        "time_converted": "13:28:44",
+        "time_in_seconds": 48524,
+        "status": "FINISHER",
+        "points": 1558,
+        "age_group": "M35-39",
+        "age_group_rank": 74,
+        "gender_rank": 487,
+        "swim_time": "1:37:36",
+        "bike_time": "6:37:13",
+        "run_time": "4:57:52",
+        "t1_time": "0:08:29",
+        "t2_time": "0:07:34",
+        "swim_rank": 103,
+        "bike_rank": 81,
+        "run_rank": 74
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "7BE4D381-140C-F111-8406-0022480B88DA",
+        "athlete_id": null,
+        "full_name": "Anh Truong",
+        "country_code": "VN",
+        "gender": "M"
+      },
+      "race": {
+        "ironman_event_id": "190ed93a-7bd5-420b-ae54-46e9c970e9b1",
+        "race_name": "2026 IRONMAN 70.3 Waco",
+        "event_date": "2026-10-04T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "fe2ace1d-8bbc-40cc-bff3-5c59139754c8",
+        "time_converted": "4:37:55",
+        "time_in_seconds": 16675,
+        "status": "FINISHER",
+        "points": 2269,
+        "age_group": "M18-24",
+        "age_group_rank": 56,
+        "gender_rank": 276,
+        "swim_time": null,
+        "bike_time": "2:45:28",
+        "run_time": "1:48:08",
+        "t1_time": "0:00:00",
+        "t2_time": "0:04:19",
+        "swim_rank": 99999,
+        "bike_rank": 63,
+        "run_rank": 56
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "7DB6A71F-6CB6-4A57-ADE5-45C5E50187B2",
+        "athlete_id": "b8dfe24e-9bd3-4811-a069-e3dbad014783",
+        "full_name": "Bang Trinh",
+        "country_code": "VN",
+        "gender": "M"
+      },
+      "race": {
+        "ironman_event_id": "b753115b-701a-420d-8e61-b6c642333303",
+        "race_name": "2026 IRONMAN 70.3 World Championship - Men",
+        "event_date": "2026-09-13T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "930f89a7-81d3-4496-99ef-1bbedcf30591",
+        "time_converted": "6:00:04",
+        "time_in_seconds": 21604,
+        "status": "FINISHER",
+        "points": 2039,
+        "age_group": "M50-54",
+        "age_group_rank": 204,
+        "gender_rank": 2209,
+        "swim_time": "0:39:13",
+        "bike_time": "3:22:26",
+        "run_time": "1:47:23",
+        "t1_time": "0:04:30",
+        "t2_time": "0:06:32",
+        "swim_rank": 254,
+        "bike_rank": 226,
+        "run_rank": 204
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "7DB6A71F-6CB6-4A57-ADE5-45C5E50187B2",
+        "athlete_id": "b8dfe24e-9bd3-4811-a069-e3dbad014783",
+        "full_name": "Bang Trinh",
+        "country_code": "VN",
+        "gender": "M"
+      },
+      "race": {
+        "ironman_event_id": "5f10d621-7a4a-42f1-b453-e22337f4b704",
+        "race_name": "2026 IRONMAN 70.3 Da Nang",
+        "event_date": "2026-05-10T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": true
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "36b467d4-0865-402e-87fe-4dd518dd8f70",
+        "time_converted": null,
+        "time_in_seconds": 0,
+        "status": "DNS",
+        "points": 0,
+        "age_group": "M50-54",
+        "age_group_rank": 99999,
+        "gender_rank": 99999,
+        "swim_time": null,
+        "bike_time": null,
+        "run_time": null,
+        "t1_time": "0:00:00",
+        "t2_time": "0:00:00",
+        "swim_rank": 99999,
+        "bike_rank": 99999,
+        "run_rank": 99999
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "3B9ED814-0A38-4900-9A76-F084ADA4FBBF",
+        "athlete_id": null,
+        "full_name": "Antoine Ponchon",
+        "country_code": "VN",
+        "gender": "M"
+      },
+      "race": {
+        "ironman_event_id": "0ee326bd-a4a9-4e1c-829c-2dcaae9af03f",
+        "race_name": "2026 IRONMAN 70.3 Knokke-Heist",
+        "event_date": "2026-09-06T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "45b35699-2f76-4a18-a312-c8941485bb71",
+        "time_converted": "4:56:32",
+        "time_in_seconds": 17792,
+        "status": "FINISHER",
+        "points": 2373,
+        "age_group": "M25-29",
+        "age_group_rank": 83,
+        "gender_rank": 326,
+        "swim_time": "0:36:30",
+        "bike_time": "2:32:05",
+        "run_time": "1:39:26",
+        "t1_time": "0:05:37",
+        "t2_time": "0:02:54",
+        "swim_rank": 109,
+        "bike_rank": 96,
+        "run_rank": 83
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "9B73A140-A801-F111-8406-0022480A5755",
+        "athlete_id": null,
+        "full_name": "Theodore DUONG",
+        "country_code": "VN",
+        "gender": "M"
+      },
+      "race": {
+        "ironman_event_id": "7474c92d-8566-4dde-9890-961bed24eb7d",
+        "race_name": "2026 IRONMAN 70.3 Sunshine Coast",
+        "event_date": "2026-09-13T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "04e86b13-3eac-4fda-a18e-8a32f72d20e7",
+        "time_converted": "5:55:30",
+        "time_in_seconds": 21330,
+        "status": "FINISHER",
+        "points": 1292,
+        "age_group": "M18-24",
+        "age_group_rank": 151,
+        "gender_rank": 887,
+        "swim_time": "0:44:18",
+        "bike_time": "3:15:04",
+        "run_time": "1:48:01",
+        "t1_time": "0:03:16",
+        "t2_time": "0:04:52",
+        "swim_rank": 184,
+        "bike_rank": 176,
+        "run_rank": 151
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "4524681B-602D-4739-B670-8B01DAA329D6",
+        "athlete_id": "20b29fcb-5900-45c9-817b-d9ee9bca115b",
+        "full_name": "Ben Tran",
+        "country_code": "VN",
+        "gender": "M"
+      },
+      "race": {
+        "ironman_event_id": "d168bf62-9088-4d48-b46a-9c6f968f24da",
+        "race_name": "2026 IRONMAN World Championship",
+        "event_date": "2026-10-10T00:00:00Z",
+        "distance_type": "140.6",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "d3c4ce80-6790-4c6c-9c40-548b9809f173",
+        "time_converted": "16:41:40",
+        "time_in_seconds": 60100,
+        "status": "FINISHER",
+        "points": 1000,
+        "age_group": "M45-49",
+        "age_group_rank": 239,
+        "gender_rank": 1633,
+        "swim_time": "1:24:35",
+        "bike_time": "7:32:46",
+        "run_time": "7:23:23",
+        "t1_time": "0:10:35",
+        "t2_time": "0:10:20",
+        "swim_rank": 197,
+        "bike_rank": 234,
+        "run_rank": 239
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "4524681B-602D-4739-B670-8B01DAA329D6",
+        "athlete_id": "20b29fcb-5900-45c9-817b-d9ee9bca115b",
+        "full_name": "Ben Tran",
+        "country_code": "VN",
+        "gender": "M"
+      },
+      "race": {
+        "ironman_event_id": "ca676747-0220-4761-9043-5cc6525b354a",
+        "race_name": "2026 IRONMAN 70.3 Washington Tri-Cities",
+        "event_date": "2026-09-20T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "456f8ac2-f96e-46bb-a8d8-10096f7364c5",
+        "time_converted": null,
+        "time_in_seconds": 0,
+        "status": "DNF",
+        "points": 0,
+        "age_group": "M45-49",
+        "age_group_rank": 99999,
+        "gender_rank": 99999,
+        "swim_time": "0:44:19",
+        "bike_time": null,
+        "run_time": null,
+        "t1_time": "0:11:17",
+        "t2_time": "0:00:00",
+        "swim_rank": 99999,
+        "bike_rank": 99999,
+        "run_rank": 99999
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "8C93C064-BC99-F011-B4CC-6045BD05F634",
+        "athlete_id": "8c6062b4-6c6e-40f0-b2c5-92904db7bea5",
+        "full_name": "Minh Truong Quang",
+        "country_code": "VN",
+        "gender": "M"
+      },
+      "race": {
+        "ironman_event_id": "0418e60d-ca78-4f73-a2c2-76816190d293",
+        "race_name": "2026 IRONMAN Vietnam",
+        "event_date": "2026-05-10T00:00:00Z",
+        "distance_type": "140.6",
+        "in_db": true
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "a3439187-0bfc-4e84-a905-a7182d1e38e3",
+        "time_converted": null,
+        "time_in_seconds": 0,
+        "status": "DNS",
+        "points": 0,
+        "age_group": "M45-49",
+        "age_group_rank": 99999,
+        "gender_rank": 99999,
+        "swim_time": null,
+        "bike_time": null,
+        "run_time": null,
+        "t1_time": "0:00:00",
+        "t2_time": "0:00:00",
+        "swim_rank": 99999,
+        "bike_rank": 99999,
+        "run_rank": 99999
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "BE978466-B63F-4AFF-B505-D23D326594B5",
+        "athlete_id": "ae798d5c-6811-4640-88c2-d5024ee451ad",
+        "full_name": "Toni Tran",
+        "country_code": "VN",
+        "gender": "M"
+      },
+      "race": {
+        "ironman_event_id": "b753115b-701a-420d-8e61-b6c642333303",
+        "race_name": "2026 IRONMAN 70.3 World Championship - Men",
+        "event_date": "2026-09-13T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "c61be831-ee75-4db2-9f4b-3163bed2b3a5",
+        "time_converted": "6:51:53",
+        "time_in_seconds": 24713,
+        "status": "FINISHER",
+        "points": 920,
+        "age_group": "M40-44",
+        "age_group_rank": 465,
+        "gender_rank": 2921,
+        "swim_time": "0:48:46",
+        "bike_time": "3:35:06",
+        "run_time": "2:09:29",
+        "t1_time": "0:07:23",
+        "t2_time": "0:11:10",
+        "swim_rank": 467,
+        "bike_rank": 455,
+        "run_rank": 465
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "FD8D8448-E69A-4F89-98BF-F4C97985B6D3",
+        "athlete_id": "3e8cb321-7654-4936-881d-12072ed40099",
+        "full_name": "Hung Tran",
+        "country_code": "VN",
+        "gender": "M"
+      },
+      "race": {
+        "ironman_event_id": "fac8db48-5526-4b45-9709-d73e864b6278",
+        "race_name": "2026 IRONMAN 70.3 Santa Cruz",
+        "event_date": "2026-09-13T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "c2196d44-864b-41a0-9a53-9d675af6f735",
+        "time_converted": "7:21:50",
+        "time_in_seconds": 26510,
+        "status": "FINISHER",
+        "points": 700,
+        "age_group": "M25-29",
+        "age_group_rank": 314,
+        "gender_rank": 1457,
+        "swim_time": "0:57:12",
+        "bike_time": "3:42:19",
+        "run_time": "1:56:02",
+        "t1_time": "0:43:34",
+        "t2_time": "0:02:43",
+        "swim_rank": 346,
+        "bike_rank": 359,
+        "run_rank": 314
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "C140D5A8-327E-4D56-ACE1-3588BB3F9660",
+        "athlete_id": "6579e013-bbe8-4c2b-b77b-f54bc84b1ad7",
+        "full_name": "PHUNG LE HONG",
+        "country_code": "VN",
+        "gender": "M"
+      },
+      "race": {
+        "ironman_event_id": "0418e60d-ca78-4f73-a2c2-76816190d293",
+        "race_name": "2026 IRONMAN Vietnam",
+        "event_date": "2026-05-10T00:00:00Z",
+        "distance_type": "140.6",
+        "in_db": true
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "8f8a466e-3cf9-424d-a09e-1a1e94cf1652",
+        "time_converted": null,
+        "time_in_seconds": 0,
+        "status": "DNF",
+        "points": 0,
+        "age_group": "M35-39",
+        "age_group_rank": 99999,
+        "gender_rank": 99999,
+        "swim_time": "1:47:57",
+        "bike_time": null,
+        "run_time": null,
+        "t1_time": "0:14:05",
+        "t2_time": "0:00:00",
+        "swim_rank": 99999,
+        "bike_rank": 99999,
+        "run_rank": 99999
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "D58B3F59-7044-F111-88B4-0022480994C2",
+        "athlete_id": null,
+        "full_name": "Jonathan Hoang",
+        "country_code": "VN",
+        "gender": "M"
+      },
+      "race": {
+        "ironman_event_id": "fac8db48-5526-4b45-9709-d73e864b6278",
+        "race_name": "2026 IRONMAN 70.3 Santa Cruz",
+        "event_date": "2026-09-13T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "62086f57-7f3c-4670-a84a-61fa1b6ac07c",
+        "time_converted": "7:57:10",
+        "time_in_seconds": 28630,
+        "status": "FINISHER",
+        "points": 700,
+        "age_group": "M25-29",
+        "age_group_rank": 349,
+        "gender_rank": 1566,
+        "swim_time": "0:54:44",
+        "bike_time": "4:00:56",
+        "run_time": "2:45:48",
+        "t1_time": "0:10:09",
+        "t2_time": "0:05:33",
+        "swim_rank": 333,
+        "bike_rank": 350,
+        "run_rank": 349
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "CE4F75C3-96F1-F011-8406-00224804C237",
+        "athlete_id": null,
+        "full_name": "Thong Nguyen",
+        "country_code": "VN",
+        "gender": "M"
+      },
+      "race": {
+        "ironman_event_id": "190ed93a-7bd5-420b-ae54-46e9c970e9b1",
+        "race_name": "2026 IRONMAN 70.3 Waco",
+        "event_date": "2026-10-04T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "255e42fe-000c-4a9d-bdf6-90fe36324f04",
+        "time_converted": "6:36:07",
+        "time_in_seconds": 23767,
+        "status": "FINISHER",
+        "points": 700,
+        "age_group": "M30-34",
+        "age_group_rank": 235,
+        "gender_rank": 1696,
+        "swim_time": null,
+        "bike_time": "3:36:49",
+        "run_time": "2:50:23",
+        "t1_time": "0:00:00",
+        "t2_time": "0:08:55",
+        "swim_rank": 99999,
+        "bike_rank": 225,
+        "run_rank": 235
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "4CF28844-5F33-43D6-B3CF-EE2AC1987A4D",
+        "athlete_id": "65ba40f6-27c6-4d95-8c82-cfa495068113",
+        "full_name": "Matan Nemenoff"
+      },
+      "race": {
+        "ironman_event_id": "b753115b-701a-420d-8e61-b6c642333303",
+        "race_name": "2026 IRONMAN 70.3 World Championship - Men",
+        "event_date": "2026-09-13T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "a2ca32d7-fa99-4669-96c9-fb5ff98f55e5",
+        "time_converted": null,
+        "time_in_seconds": 0,
+        "status": "DNS",
+        "points": 0,
+        "age_group": "M40-44",
+        "age_group_rank": 99999,
+        "gender_rank": 99999,
+        "swim_time": null,
+        "bike_time": null,
+        "run_time": null,
+        "t1_time": "0:00:00",
+        "t2_time": "0:00:00",
+        "swim_rank": 99999,
+        "bike_rank": 99999,
+        "run_rank": 99999
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "F7F89C00-A181-4B71-A4BC-67250936059C",
+        "athlete_id": "aada5c51-336d-4dde-8202-148ba44aca5f",
+        "full_name": "Kenny Nguyen"
+      },
+      "race": {
+        "ironman_event_id": "fac8db48-5526-4b45-9709-d73e864b6278",
+        "race_name": "2026 IRONMAN 70.3 Santa Cruz",
+        "event_date": "2026-09-13T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "061b9f4e-3e25-4e72-af52-fe0ec085fb0a",
+        "time_converted": "5:21:45",
+        "time_in_seconds": 19305,
+        "status": "FINISHER",
+        "points": 2348,
+        "age_group": "M40-44",
+        "age_group_rank": 45,
+        "gender_rank": 351,
+        "swim_time": "0:39:51",
+        "bike_time": "2:41:23",
+        "run_time": "1:47:25",
+        "t1_time": "0:09:42",
+        "t2_time": "0:03:23",
+        "swim_rank": 94,
+        "bike_rank": 50,
+        "run_rank": 45
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "F7F89C00-A181-4B71-A4BC-67250936059C",
+        "athlete_id": "aada5c51-336d-4dde-8202-148ba44aca5f",
+        "full_name": "Kenny Nguyen"
+      },
+      "race": {
+        "ironman_event_id": "322488f7-abf2-452c-b7a8-eca89acb2da3",
+        "race_name": "2026 Rock 'n' Roll San Jose Half Marathon",
+        "event_date": "2026-10-04T00:00:00Z",
+        "distance_type": "other",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "b4c10467-c2e1-4893-befb-d465d57b9383",
+        "time_converted": "1:39:49",
+        "time_in_seconds": 5989,
+        "status": "FINISHER",
+        "points": null,
+        "age_group": "M40-44",
+        "age_group_rank": 44,
+        "gender_rank": 291,
+        "swim_time": null,
+        "bike_time": null,
+        "run_time": "1:39:49",
+        "t1_time": "0:00:00",
+        "t2_time": "0:00:00",
+        "swim_rank": 99999,
+        "bike_rank": 99999,
+        "run_rank": 44
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "EBF5657D-CADB-4824-BC6F-3F969D21113F",
+        "athlete_id": "5e310302-42fa-406b-9b83-6f8fb1029a6e",
+        "full_name": "Masanori Sakurai"
+      },
+      "race": {
+        "ironman_event_id": "389379d7-4d81-45fc-a8f7-ddf825780d2c",
+        "race_name": "2026 IRONMAN Japan South Hokkaido",
+        "event_date": "2026-09-13T00:00:00Z",
+        "distance_type": "140.6",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "23a099b7-5052-4d8a-9fc1-5b935c555349",
+        "time_converted": "14:47:31",
+        "time_in_seconds": 53251,
+        "status": "FINISHER",
+        "points": 2315,
+        "age_group": "M60-64",
+        "age_group_rank": 38,
+        "gender_rank": 703,
+        "swim_time": "1:24:43",
+        "bike_time": "6:54:54",
+        "run_time": "6:08:55",
+        "t1_time": "0:10:56",
+        "t2_time": "0:08:02",
+        "swim_rank": 30,
+        "bike_rank": 29,
+        "run_rank": 38
+      }
+    }
+  ]
+}

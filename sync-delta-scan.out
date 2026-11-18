@@ -1,0 +1,25 @@
+◇ injected env (6) from .env.local // tip: ⌘ override existing { override: true }
+- [2026-11-18T02:15:41.747Z] ========================================
+- [2026-11-18T02:15:41.749Z] Delta sync SCAN for 2026 (dry-run, không ghi DB)
+- [2026-11-18T02:16:00.914Z] Ranking 2026: 903/903 rows.
+- [2026-11-18T02:16:03.988Z] Athletes to scan: 916 (ranking 899 + DB-only 17), new athletes in ranking: 130
+- [2026-11-18T02:19:27.868Z]   ... 50/916 scanned, 34 new results so far.
+- [2026-11-18T02:22:46.404Z]   ... 100/916 scanned, 55 new results so far.
+- [2026-11-18T02:26:01.310Z]   ... 150/916 scanned, 68 new results so far.
+- [2026-11-18T02:29:19.444Z]   ... 200/916 scanned, 80 new results so far.
+- [2026-11-18T02:32:35.396Z]   ... 250/916 scanned, 94 new results so far.
+- [2026-11-18T02:35:43.298Z]   ... 300/916 scanned, 107 new results so far.
+- [2026-11-18T02:39:05.950Z]   ... 350/916 scanned, 122 new results so far.
+- [2026-11-18T02:42:27.845Z]   ... 400/916 scanned, 137 new results so far.
+- [2026-11-18T02:45:44.251Z]   ... 450/916 scanned, 151 new results so far.
+- [2026-11-18T02:49:07.028Z]   ... 500/916 scanned, 162 new results so far.
+- [2026-11-18T02:52:20.085Z]   ... 550/916 scanned, 175 new results so far.
+- [2026-11-18T02:55:45.034Z]   ... 600/916 scanned, 186 new results so far.
+- [2026-11-18T02:59:08.429Z]   ... 650/916 scanned, 188 new results so far.
+- [2026-11-18T03:02:29.788Z]   ... 700/916 scanned, 204 new results so far.
+- [2026-11-18T03:05:48.604Z]   ... 750/916 scanned, 218 new results so far.
+- [2026-11-18T03:09:05.996Z]   ... 800/916 scanned, 236 new results so far.
+- [2026-11-18T03:12:22.053Z]   ... 850/916 scanned, 254 new results so far.
+- [2026-11-18T03:15:37.543Z]   ... 900/916 scanned, 270 new results so far.
+- [2026-11-18T03:16:44.167Z] SCAN DONE: 279 new results, 5 new races, 130 new athletes, 0 failed.
+- [2026-11-18T03:16:44.167Z] Plan saved to sync-delta-plan.json — review rồi chạy lại với --apply.
