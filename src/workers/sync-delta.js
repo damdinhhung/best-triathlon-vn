@@ -1,13 +1,16 @@
 // Cập nhật tăng dần cho năm hiện tại: chỉ thêm VĐV / giải / thành tích CHƯA có trong DB.
 //   node src/workers/sync-delta.js          → quét từng VĐV VN, ghi kế hoạch ra sync-delta-plan.json (KHÔNG ghi DB)
+//   node src/workers/sync-delta.js --augment → chỉ chạy lại bước bổ sung từ kết quả toàn giải trên kế hoạch có sẵn
 //   node src/workers/sync-delta.js --apply  → ghi kế hoạch đã duyệt vào DB (không gọi lại API Ironman)
 // Danh sách VĐV = bảng xếp hạng VN của năm + VĐV đã có thành tích năm đó trong DB (phòng khi bảng xếp hạng thiếu).
+// Với mỗi giải mới, tải thêm kết quả toàn giải để lấy mọi VĐV đại diện VN — kể cả người không có điểm
+// (DNF/DNS, về đích quá giờ) nên không lên bảng xếp hạng, và để lấy tên cho VĐV mà bảng xếp hạng trả về trống.
 
 const { createClient } = require('@supabase/supabase-js');
 const fs = require('fs');
 const path = require('path');
 require('dotenv').config({ path: '.env.local' });
-const { classifyDistance, delay, fetchRanking, fetchSeasonResults, buildResultRow } = require('./lib/ironman-sync');
+const { classifyDistance, delay, fetchJsonWithRetry, fetchRanking, fetchSeasonResults, buildResultRow } = require('./lib/ironman-sync');
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -43,6 +46,90 @@ async function getCounts() {
   return { athletes, races, results };
 }
 
+async function loadDb() {
+  const dbAthletes = await fetchAll(() => supabase.from('athletes').select('id, full_name, ironman_contact_id').not('ironman_contact_id', 'is', null));
+  const dbRaces = await fetchAll(() => supabase.from('races').select('id, race_year, ironman_event_id'));
+  const dbResults = await fetchAll(() => supabase.from('results').select('athlete_id, race_id, source_rank_id'));
+  return {
+    dbAthletes, dbRaces, dbResults,
+    athleteByContact: new Map(dbAthletes.map(a => [a.ironman_contact_id.toLowerCase(), a])),
+    raceByEvent: new Map(dbRaces.filter(r => r.ironman_event_id).map(r => [r.ironman_event_id.toLowerCase(), r])),
+    knownSourceIds: new Set(dbResults.filter(r => r.source_rank_id).map(r => r.source_rank_id.toLowerCase()))
+  };
+}
+
+// Bổ sung từ kết quả toàn giải của các giải mới (1 request/giải):
+//  - điền tên cho VĐV mà bảng xếp hạng trả về trống (hồ sơ Ironman chưa liên kết)
+//  - thêm VĐV đại diện VN không có trên bảng xếp hạng
+//  - VĐV không có trên bảng xếp hạng VN chỉ giữ thành tích mà họ đại diện VN
+async function augmentWithRaceResults(newResults, { athleteByContact, knownSourceIds }) {
+  const isOnRanking = entry => entry.athlete.on_ranking ?? !!entry.athlete.country_code; // kế hoạch cũ chưa có cờ on_ranking
+  const newRaces = new Map();
+  for (const entry of newResults) if (!entry.race.in_db) newRaces.set(entry.race.ironman_event_id.toLowerCase(), entry.race);
+
+  let added = 0;
+  let named = 0;
+  for (const [eventKey, race] of newRaces) {
+    const result = await fetchJsonWithRetry(`https://labs-v2.competitor.com/api/results?wtc_eventid=${race.ironman_event_id}`);
+    const vnRows = (result.resultsJson?.value || []).filter(r => r.countryiso2 === 'VN');
+    const inPlan = new Map(newResults.filter(e => e.race.ironman_event_id.toLowerCase() === eventKey).map(e => [e.row.source_rank_id.toLowerCase(), e]));
+
+    for (const res of vnRows) {
+      const sourceId = (res.wtc_resultid || '').toLowerCase();
+      const contactId = res.wtc_ContactId?.contactid;
+      if (!sourceId || !contactId || knownSourceIds.has(sourceId)) continue;
+
+      const existing = inPlan.get(sourceId);
+      if (existing) {
+        existing.vn_confirmed = true;
+        if (!existing.athlete.full_name && res.athlete) { existing.athlete.full_name = res.athlete; named++; }
+        continue;
+      }
+
+      const db = athleteByContact.get(contactId.toLowerCase());
+      const gender = res.wtc_AgeGroupId?.wtc_gender_formatted;
+      const entry = {
+        athlete: db
+          ? { contact_id: db.ironman_contact_id, athlete_id: db.id, full_name: db.full_name, on_ranking: false }
+          // ContactId viết hoa cho khớp với bảng xếp hạng (cột ironman_contact_id phân biệt hoa/thường)
+          : { contact_id: contactId.toUpperCase(), athlete_id: null, full_name: res.athlete, country_code: 'VN', gender: gender === 'Female' ? 'F' : 'M', on_ranking: false },
+        race,
+        row: buildResultRow(null, null, res),
+        vn_confirmed: true,
+        source: 'race_results'
+      };
+      newResults.push(entry);
+      inPlan.set(sourceId, entry);
+      added++;
+    }
+    log(`  Race results ${race.race_name}: ${vnRows.length} VN rows.`);
+    await delay(2000);
+  }
+
+  const kept = newResults.filter(e => isOnRanking(e) || e.vn_confirmed);
+  const dropped = newResults.filter(e => !kept.includes(e));
+  log(`AUGMENT: +${added} results from race results, ${named} names filled, ${dropped.length} dropped (không đại diện VN).`);
+  return { kept, dropped: dropped.map(e => `${e.athlete.full_name} @ ${e.race.race_name}`) };
+}
+
+function summarize(newResults) {
+  const newAthletes = new Set(newResults.filter(r => !r.athlete.athlete_id).map(r => r.athlete.contact_id));
+  const newRaces = new Set(newResults.filter(r => !r.race.in_db).map(r => r.race.ironman_event_id));
+  const blank = newResults.filter(r => !r.athlete.full_name).length;
+  return `${newResults.length} new results, ${newRaces.size} new races, ${newAthletes.size} new athletes, ${blank} blank names`;
+}
+
+async function augment() {
+  const plan = JSON.parse(fs.readFileSync(PLAN_FILE, 'utf8'));
+  log('========================================');
+  log(`Delta sync AUGMENT on plan scanned at ${plan.scannedAt}`);
+  const { kept, dropped } = await augmentWithRaceResults(plan.newResults, await loadDb());
+  plan.newResults = kept;
+  plan.excluded = (plan.excluded || []).concat(dropped);
+  fs.writeFileSync(PLAN_FILE, JSON.stringify(plan, null, 2));
+  log(`AUGMENT DONE: ${summarize(kept)}.`);
+}
+
 async function scan() {
   log('========================================');
   log(`Delta sync SCAN for ${YEAR} (dry-run, không ghi DB)`);
@@ -50,13 +137,8 @@ async function scan() {
   const { athletes: ranking, totalCount } = await fetchRanking(YEAR);
   log(`Ranking ${YEAR}: ${ranking.length}/${totalCount} rows.`);
 
-  const dbAthletes = await fetchAll(() => supabase.from('athletes').select('id, full_name, ironman_contact_id').not('ironman_contact_id', 'is', null));
-  const dbRaces = await fetchAll(() => supabase.from('races').select('id, race_year, ironman_event_id'));
-  const dbResults = await fetchAll(() => supabase.from('results').select('athlete_id, race_id, source_rank_id'));
-
-  const athleteByContact = new Map(dbAthletes.map(a => [a.ironman_contact_id.toLowerCase(), a]));
-  const raceByEvent = new Map(dbRaces.filter(r => r.ironman_event_id).map(r => [r.ironman_event_id.toLowerCase(), r]));
-  const knownSourceIds = new Set(dbResults.filter(r => r.source_rank_id).map(r => r.source_rank_id.toLowerCase()));
+  const db = await loadDb();
+  const { dbAthletes, dbRaces, dbResults, athleteByContact, raceByEvent, knownSourceIds } = db;
 
   // Danh sách VĐV cần quét
   const targets = new Map();
@@ -69,7 +151,8 @@ async function scan() {
       athlete_id: db ? db.id : null,
       full_name: db ? db.full_name : item.athlete,
       country_code: item.CountryISO2,
-      gender: item.Gender
+      gender: item.Gender,
+      on_ranking: true
     });
   }
   const raceIdsOfYear = new Set(dbRaces.filter(r => r.race_year === YEAR).map(r => r.id));
@@ -78,7 +161,7 @@ async function scan() {
   for (const a of dbAthletes) {
     const key = a.ironman_contact_id.toLowerCase();
     if (athletesWithYearResults.has(a.id) && !targets.has(key)) {
-      targets.set(key, { contact_id: a.ironman_contact_id, athlete_id: a.id, full_name: a.full_name });
+      targets.set(key, { contact_id: a.ironman_contact_id, athlete_id: a.id, full_name: a.full_name, on_ranking: false });
       dbOnly++;
     }
   }
@@ -136,12 +219,11 @@ async function scan() {
     }
   }
 
-  const plan = { year: YEAR, scannedAt: new Date().toISOString(), scanned: list.length, failed: stillFailed, newResults };
+  const { kept, dropped } = await augmentWithRaceResults(newResults, db);
+  const plan = { year: YEAR, scannedAt: new Date().toISOString(), scanned: list.length, failed: stillFailed, newResults: kept, excluded: dropped };
   fs.writeFileSync(PLAN_FILE, JSON.stringify(plan, null, 2));
 
-  const newAthletes = new Set(newResults.filter(r => !r.athlete.athlete_id).map(r => r.athlete.contact_id));
-  const newRaces = new Set(newResults.filter(r => !r.race.in_db).map(r => r.race.ironman_event_id));
-  log(`SCAN DONE: ${newResults.length} new results, ${newRaces.size} new races, ${newAthletes.size} new athletes, ${stillFailed.length} failed.`);
+  log(`SCAN DONE: ${summarize(kept)}, ${stillFailed.length} failed.`);
   log(`Plan saved to ${path.basename(PLAN_FILE)} — review rồi chạy lại với --apply.`);
 }
 
@@ -160,6 +242,7 @@ async function apply() {
     // VĐV
     let athleteId = athlete.athlete_id || athleteIds.get(athlete.contact_id);
     if (!athleteId) {
+      if (!athlete.full_name) { log(`  SKIP result without athlete name (contact ${athlete.contact_id}) @ ${race.race_name}`); failedRows++; continue; }
       const { data, error } = await supabase.from('athletes').upsert({
         full_name: athlete.full_name,
         ironman_contact_id: athlete.contact_id,
@@ -208,7 +291,8 @@ async function apply() {
   log(`  athletes ${before.athletes} → ${after.athletes} | races ${before.races} → ${after.races} | results ${before.results} → ${after.results}`);
 }
 
-(process.argv.includes('--apply') ? apply() : scan()).catch(err => {
+const mode = process.argv.includes('--apply') ? apply : process.argv.includes('--augment') ? augment : scan;
+mode().catch(err => {
   log(`FATAL ERROR: ${err.message}`);
   process.exit(1);
 });
