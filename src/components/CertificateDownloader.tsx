@@ -1,178 +1,196 @@
 "use client";
 
-import { useRef, useState } from 'react';
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { Montserrat } from 'next/font/google';
 import { toPng } from 'html-to-image';
-import { Award, Waves, Bike, Footprints, Download, Loader2 } from 'lucide-react';
+import { Download, Loader2, CalendarDays, MapPin } from 'lucide-react';
+
+const montserrat = Montserrat({ subsets: ['latin', 'vietnamese'], style: ['normal', 'italic'] });
+
+// Kích thước gốc của ảnh mẫu public/certificate/template.png — mọi tọa độ bên dưới tính theo pixel của ảnh này
+const W = 864;
+const H = 1536;
+// File tải về có chiều ngang 1728px (gấp đôi ảnh mẫu)
+const EXPORT_WIDTH = 1728;
+
+// Đặt một ô theo tọa độ pixel trên ảnh mẫu; co giãn theo khung hiển thị
+function box(x0: number, y0: number, x1: number, y1: number): CSSProperties {
+  return {
+    position: 'absolute',
+    left: `${(x0 / W) * 100}%`,
+    top: `${(y0 / H) * 100}%`,
+    width: `${((x1 - x0) / W) * 100}%`,
+    height: `${((y1 - y0) / H) * 100}%`,
+    display: 'flex',
+    alignItems: 'center',
+  };
+}
+
+// Cỡ chữ theo pixel của ảnh mẫu → đơn vị cqw của khung (khung có container-type: inline-size)
+const px = (size: number) => `${(size / W) * 100}cqw`;
+
+// Thu nhỏ chữ khi chuỗi dài hơn mức vừa khung
+const fit = (size: number, text: string, maxChars: number, min = 0.55) =>
+  px(size * Math.max(min, Math.min(1, maxChars / Math.max(text.length, 1))));
+
+function formatTime(time?: string | null) {
+  if (!time || time === '00:00:00') return '—';
+  const parts = time.split(':');
+  return parts.length === 3 ? parts.map(p => p.padStart(2, '0')).join(':') : time;
+}
+
+const formatRank = (rank?: number | null) => (rank && rank > 0 && rank < 99999 ? `#${rank}` : '—');
+
+function formatDate(eventDate?: string | null) {
+  if (!eventDate) return null;
+  const [y, m, d] = eventDate.slice(0, 10).split('-');
+  return `${d}/${m}/${y}`;
+}
+
+// "M45-49" → "M45–49"
+const formatAgeGroup = (ageGroup?: string | null) => (ageGroup ? ageGroup.replace(/-/g, '–') : '');
+
+function Value({ style, size, children, color = '#fff', italic = false }: {
+  style: CSSProperties; size: string; children: ReactNode; color?: string; italic?: boolean;
+}) {
+  return (
+    <div style={{ ...style, justifyContent: 'center' }}>
+      <span style={{ fontSize: size, fontWeight: 800, color, fontStyle: italic ? 'italic' : 'normal', lineHeight: 1, whiteSpace: 'nowrap' }}>
+        {children}
+      </span>
+    </div>
+  );
+}
 
 export default function CertificateDownloader({ athlete, race, result }: { athlete: any, race: any, result: any }) {
   const certificateRef = useRef<HTMLDivElement>(null);
   const [isDownloading, setIsDownloading] = useState(false);
 
+  const name = (athlete.full_name || '').toUpperCase();
+  const raceName = (race.race_name || '').toUpperCase();
+  const gender = athlete.gender === 'F' ? 'NỮ' : 'NAM';
+  const ageGroup = formatAgeGroup(result.age_group);
+  const isIronman = /IRONMAN/i.test(race.race_name || '');
+  const distanceLabel = race.distance_type === '70.3' || race.distance_type === '140.6' ? race.distance_type : null;
+  const eventDate = formatDate(race.event_date);
+
   const handleDownload = async () => {
-    if (certificateRef.current) {
-      try {
-        setIsDownloading(true);
-        // Add a small delay to ensure fonts/images are fully loaded (if any)
-        await new Promise(resolve => setTimeout(resolve, 100));
-        
-        const dataUrl = await toPng(certificateRef.current, {
-          cacheBust: true,
-          pixelRatio: 2, // High quality
-          style: {
-            transform: 'scale(1)',
-            transformOrigin: 'top left'
-          }
-        });
+    const node = certificateRef.current;
+    if (!node) return;
+    try {
+      setIsDownloading(true);
+      // Chờ ảnh nền và font tải xong để ảnh xuất ra không bị thiếu
+      await Promise.all([...node.querySelectorAll('img')].map(img => img.decode().catch(() => undefined)));
+      await document.fonts.ready;
 
-        // Safari không kích hoạt tải file đáng tin cậy với data: URI dài (ảnh pixelRatio 2 khá nặng).
-        // Chuyển sang blob: URL để tải được trên mọi trình duyệt, kể cả Safari/WebKit.
-        const blob = await (await fetch(dataUrl)).blob();
-        const blobUrl = URL.createObjectURL(blob);
+      const dataUrl = await toPng(node, {
+        cacheBust: true,
+        pixelRatio: EXPORT_WIDTH / node.offsetWidth,
+      });
 
-        const link = document.createElement('a');
-        const safeName = athlete.full_name.replace(/[^a-z0-9]/gi, '_').toLowerCase();
-        link.download = `BestTriathlon_${safeName}_${race.race_year}.png`;
-        link.href = blobUrl;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(blobUrl);
-      } catch (err: any) {
-        console.error('Failed to download image', err);
-        alert('Có lỗi xảy ra khi tải ảnh: ' + (err.message || err.toString()));
-      } finally {
-        setIsDownloading(false);
-      }
+      // Safari không kích hoạt tải file đáng tin cậy với data: URI dài (ảnh pixelRatio 2 khá nặng).
+      // Chuyển sang blob: URL để tải được trên mọi trình duyệt, kể cả Safari/WebKit.
+      const blob = await (await fetch(dataUrl)).blob();
+      const blobUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      const safeName = athlete.full_name.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+      link.download = `BestTriathlon_${safeName}_${race.race_year}.png`;
+      link.href = blobUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      // Thu hồi URL ngay sau click làm trình duyệt đọc blob đã bị xóa → file tải về rỗng; chờ tải xong mới thu hồi
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+    } catch (err: any) {
+      console.error('Failed to download image', err);
+      alert('Có lỗi xảy ra khi tải ảnh: ' + (err.message || err.toString()));
+    } finally {
+      setIsDownloading(false);
     }
   };
 
   return (
     <>
-      <div className="relative z-10 w-full max-w-3xl bg-[#1a1a1a] border border-[#333] shadow-2xl p-2 sm:p-4">
-        {/* Certificate Content */}
-        <div ref={certificateRef} className="border border-white/10 p-6 sm:p-12 relative overflow-hidden bg-gradient-to-br from-[#1a1a1a] to-[#0a0a0a]">
-          
-          {/* Watermark */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] pointer-events-none">
-            <Award size={400} />
+      <div className="relative z-10 w-full max-w-[480px] shadow-2xl">
+        <div
+          ref={certificateRef}
+          className={montserrat.className}
+          style={{ position: 'relative', width: '100%', aspectRatio: `${W} / ${H}`, containerType: 'inline-size', overflow: 'hidden', backgroundColor: '#050505' }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/certificate/template.png" alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} />
+
+          {/* Tên VĐV */}
+          <Value style={box(113, 336, 750, 405)} size={fit(38, name, 22)}>{name}</Value>
+
+          {/* BIB | Giới tính (nhóm tuổi) */}
+          <Value style={box(257, 417, 412, 460)} size={px(18)}>BIB: {result.bib || '—'}</Value>
+          <Value style={box(452, 417, 607, 460)} size={fit(18, `${gender} (${ageGroup})`, 13)}>
+            {ageGroup ? `${gender} (${ageGroup})` : gender}
+          </Value>
+
+          {/* Nhãn chữ đặt trên ô vàng của mẫu (không dùng logo IRONMAN vì bản quyền) */}
+          <div style={{ ...box(70, 510, 217, 579), flexDirection: 'column', justifyContent: 'center', lineHeight: 1 }}>
+            <span style={{ fontSize: px(isIronman ? 22 : 20), fontWeight: 900, color: '#1a1a1a' }}>
+              {isIronman ? 'IRONMAN' : 'FINISHER'}
+            </span>
+            {distanceLabel && (
+              <span style={{ fontSize: px(24), fontWeight: 900, color: '#C8102E', marginTop: px(3) }}>{distanceLabel}</span>
+            )}
           </div>
 
-          {/* Header */}
-          <div className="text-center mb-10">
-            <div className="inline-block bg-white px-4 py-2 rounded-sm mb-4 border border-white/10">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.png" alt="Triathlon Viet" className="h-8 object-contain" />
-            </div>
-            <h1 className="text-2xl sm:text-4xl text-white font-black uppercase tracking-widest" style={{ fontFamily: 'var(--font-heading)' }}>
-              CHỨNG NHẬN THÀNH TÍCH
-            </h1>
-            <p className="text-[#ED1B2D] uppercase tracking-widest mt-2 font-bold text-sm sm:text-base">
-              CERTIFICATE OF ACHIEVEMENT
-            </p>
+          {/* Tên giải + ngày + địa điểm */}
+          <div style={{ ...box(279, 504, 800, 550) }}>
+            {/* Tên quá dài (vd: "2016 IRONMAN 70.3 ASIA-PACIFIC CHAMPIONSHIP PHILIPPINES") xuống 2 dòng thay vì thu nhỏ mãi */}
+            <span style={{
+              fontSize: raceName.length > 36 ? px(18) : fit(28, raceName, 25, 0.6),
+              fontWeight: 800, color: '#F2C86B', lineHeight: 1.1,
+              whiteSpace: raceName.length > 36 ? 'normal' : 'nowrap',
+            }}>
+              {raceName}
+            </span>
           </div>
-
-          {/* Athlete Name */}
-          <div className="text-center mb-10">
-            <p className="text-gray-400 text-sm uppercase tracking-wider mb-2">Trao tặng cho vận động viên</p>
-            <h2 className="text-3xl sm:text-5xl font-black text-white capitalize leading-tight" style={{ fontFamily: 'var(--font-heading)' }}>
-              {athlete.full_name}
-            </h2>
-            <div className="flex items-center justify-center gap-3 mt-3">
-              <span className="text-sm font-bold bg-white/10 px-3 py-1 text-gray-300 uppercase tracking-wider">{athlete.gender === 'M' ? 'NAM' : 'NỮ'}</span>
-              <span className="text-sm font-bold bg-white/10 px-3 py-1 text-gray-300 uppercase tracking-wider">🇻🇳 {athlete.country_code}</span>
-            </div>
-          </div>
-
-          {/* Race Info */}
-          <div className="text-center mb-10">
-            <p className="text-gray-400 text-sm uppercase tracking-wider mb-2">Đã hoàn thành xuất sắc giải đấu</p>
-            <div className="inline-flex items-center gap-2 justify-center">
-              <span className={`text-sm sm:text-base font-black px-3 py-1 uppercase ${
-                race.distance_type === '140.6' ? 'bg-[#ED1B2D] text-white' : 'bg-white text-[#1a1a1a]'
-              }`} style={{ fontFamily: 'var(--font-heading)' }}>
-                {race.distance_type}
+          <div style={{ ...box(279, 553, 810, 588), gap: px(10), fontSize: px(17), fontWeight: 500, color: '#e5e5e5', whiteSpace: 'nowrap' }}>
+            {eventDate && (
+              <span style={{ display: 'flex', alignItems: 'center', gap: px(6) }}>
+                <CalendarDays color="#F2C86B" style={{ width: px(19), height: px(19) }} /> {eventDate}
               </span>
-              <h3 className="text-xl sm:text-2xl font-bold text-white leading-tight">
-                {race.race_name}
-              </h3>
-            </div>
+            )}
+            {eventDate && race.location && <span style={{ color: '#8a7444' }}>|</span>}
+            {race.location && (
+              <span style={{ display: 'flex', alignItems: 'center', gap: px(6) }}>
+                <MapPin color="#F2C86B" style={{ width: px(19), height: px(19) }} /> {race.location}
+              </span>
+            )}
           </div>
 
-          {/* Core Stats Box */}
-          <div className="bg-black/50 border border-white/10 p-6 rounded-sm mb-8 text-center">
-            <p className="text-gray-400 text-sm uppercase tracking-wider mb-2">Thành tích tổng (Finish Time)</p>
-            <div className="text-4xl sm:text-6xl font-black text-[#ED1B2D]" style={{ fontFamily: 'var(--font-heading)' }}>
-              {result.time_converted}
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-6 mt-4">
-              {result.age_group_rank > 0 && result.age_group_rank < 99999 && (
-                <div className="text-center">
-                  <p className="text-[10px] text-gray-500 uppercase tracking-wider">Hạng Nhóm Tuổi</p>
-                  <p className="text-lg font-bold text-white">#{result.age_group_rank}</p>
-                </div>
-              )}
-              {result.gender_rank > 0 && result.gender_rank < 99999 && (
-                <div className="text-center">
-                  <p className="text-[10px] text-gray-500 uppercase tracking-wider">Hạng Giới Tính</p>
-                  <p className="text-lg font-bold text-white">#{result.gender_rank}</p>
-                </div>
-              )}
-              {result.age_group && (
-                <div className="text-center">
-                  <p className="text-[10px] text-gray-500 uppercase tracking-wider">Nhóm Tuổi</p>
-                  <p className="text-lg font-bold text-white">{result.age_group}</p>
-                </div>
-              )}
-              {result.vietnam_rank && (
-                <div className="text-center">
-                  <p className="text-[10px] text-gray-500 uppercase tracking-wider">Hạng Việt Nam</p>
-                  <p className="text-lg font-bold text-white">#{result.vietnam_rank}</p>
-                </div>
-              )}
-            </div>
-          </div>
+          {/* Thành tích tổng */}
+          <Value style={box(177, 697, 687, 805)} size={px(74)} color="#F5C451" italic>
+            <span style={{ textShadow: '0 2px 10px rgba(0,0,0,0.6)' }}>{formatTime(result.time_converted)}</span>
+          </Value>
 
-          {/* Split Times Grid */}
-          <div className="grid grid-cols-3 gap-4 mb-4">
-            <div className="col-span-1 text-center p-4 bg-white/5 border border-white/5 rounded-sm flex flex-col items-center justify-center gap-2">
-              <Waves size={20} className="text-[#ED1B2D]" />
-              <p className="text-[10px] sm:text-xs text-gray-500 uppercase tracking-wider">BƠI</p>
-              <p className="font-mono text-lg sm:text-xl font-bold text-white">{result.swim_time || '-'}</p>
-            </div>
-            <div className="col-span-1 text-center p-4 bg-white/5 border border-white/5 rounded-sm flex flex-col items-center justify-center gap-2">
-              <Bike size={20} className="text-[#ED1B2D]" />
-              <p className="text-[10px] sm:text-xs text-gray-500 uppercase tracking-wider">ĐẠP</p>
-              <p className="font-mono text-lg sm:text-xl font-bold text-white">{result.bike_time || '-'}</p>
-            </div>
-            <div className="col-span-1 text-center p-4 bg-white/5 border border-white/5 rounded-sm flex flex-col items-center justify-center gap-2">
-              <Footprints size={20} className="text-[#ED1B2D]" />
-              <p className="text-[10px] sm:text-xs text-gray-500 uppercase tracking-wider">CHẠY</p>
-              <p className="font-mono text-lg sm:text-xl font-bold text-white">{result.run_time || '-'}</p>
-            </div>
-          </div>
+          {/* Hạng nhóm tuổi | Hạng giới tính | Nhóm tuổi | Hạng Việt Nam */}
+          <Value style={box(183, 942, 402, 985)} size={px(30)}>{formatRank(result.age_group_rank)}</Value>
+          <Value style={box(584, 942, 797, 985)} size={px(30)}>{formatRank(result.gender_rank)}</Value>
+          <Value style={box(186, 1071, 404, 1114)} size={px(28)}>{ageGroup.replace('–', ' – ') || '—'}</Value>
+          <Value style={box(587, 1071, 797, 1114)} size={px(30)}>{formatRank(result.vietnam_rank)}</Value>
 
-          {/* Bottom Signature / Verification */}
-          <div className="flex items-end justify-between mt-12 pt-6 border-t border-white/10">
-            <div>
-              <p className="text-[10px] text-gray-500 uppercase tracking-widest">Xác nhận bởi</p>
-              <p className="font-bold text-sm text-gray-300" style={{ fontFamily: 'var(--font-heading)' }}>BEST TRIATHLON VN</p>
-            </div>
-            <div className="text-right">
-              <p className="text-[10px] text-gray-500 uppercase tracking-widest font-black" style={{ fontFamily: 'var(--font-heading)' }}>BEST TRIATHLON VN</p>
-            </div>
-          </div>
-
+          {/* Bơi | Đạp | Chạy */}
+          <Value style={box(61, 1244, 271, 1296)} size={px(34)}>{formatTime(result.swim_time)}</Value>
+          <Value style={box(328, 1244, 538, 1296)} size={px(34)}>{formatTime(result.bike_time)}</Value>
+          <Value style={box(594, 1244, 804, 1296)} size={px(34)}>{formatTime(result.run_time)}</Value>
         </div>
       </div>
 
       {/* Download Button */}
       <div className="mt-8 flex justify-center gap-4 z-10">
-        <button 
-          onClick={handleDownload} 
+        <button
+          onClick={handleDownload}
           disabled={isDownloading}
           className="flex items-center gap-2 bg-[#ED1B2D] text-white px-6 py-3 font-bold uppercase tracking-wider hover:bg-red-700 transition-colors rounded-sm text-sm shadow-xl disabled:opacity-70 disabled:cursor-not-allowed"
         >
-          {isDownloading ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />} 
+          {isDownloading ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
           {isDownloading ? 'Đang xử lý ảnh...' : 'Tải chứng nhận'}
         </button>
       </div>

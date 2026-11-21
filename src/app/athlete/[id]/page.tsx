@@ -184,10 +184,15 @@ export default async function AthleteProfilePage({ params }: { params: Promise<{
                         )}
                       </td>
                     <td className="text-center">
-                      <Link href={`/certificate/${res.id}`} title="Xem chứng nhận"
-                        className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#1a1a1a] text-[#ED1B2D] hover:bg-[#ED1B2D] hover:text-white transition-all group">
-                        <Award size={16} />
-                      </Link>
+                      {/* Chứng nhận chỉ cấp cho VĐV hoàn thành */}
+                      {isFinisher ? (
+                        <Link href={`/certificate/${res.id}`} title="Xem chứng nhận"
+                          className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#1a1a1a] text-[#ED1B2D] hover:bg-[#ED1B2D] hover:text-white transition-all group">
+                          <Award size={16} />
+                        </Link>
+                      ) : (
+                        <span className="text-gray-300">–</span>
+                      )}
                     </td>
                   </tr>
                 );

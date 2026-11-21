@@ -77,7 +77,9 @@ function buildResultRow(athleteId, raceId, res) {
     t2_time: res.wtc_transitiontime2formatted,
     swim_rank: res.wtc_swimrankgroup,
     bike_rank: res.wtc_bikerankgroup,
-    run_rank: res.wtc_runrankgroup
+    run_rank: res.wtc_runrankgroup,
+    // seasonpoints thường không có số áo, kết quả toàn giải thì có — chỉ ghi khi có để không xóa BIB đã lưu
+    ...(res.wtc_bibnumber != null && { bib: String(res.wtc_bibnumber) })
   };
 }
 

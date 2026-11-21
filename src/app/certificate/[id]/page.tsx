@@ -13,22 +13,29 @@ async function getResultDetails(resultId: string) {
     .select(`
       *,
       athletes(full_name, gender, country_code),
-      races(race_name, race_year, distance_type)
+      races(race_name, race_year, distance_type, event_date, location)
     `)
     .eq('id', resultId)
     .single();
 
   if (error || !data) return null;
 
-  // Tính Hạng Việt Nam (Vietnam Rank)
+  const isFinisher = (!data.status || data.status === 'FINISHER') && data.time_in_seconds > 0;
+  if (!isFinisher) return { ...data, isFinisher, vietnam_rank: null };
+
+  // Hạng Việt Nam: số VĐV VN về đích nhanh hơn + 1. Chỉ tính người hoàn thành —
+  // DNF/DNS có thời gian 0 nên trước đây bị đếm là "nhanh hơn".
   const { count } = await supabase
     .from('results')
     .select('*', { count: 'exact', head: true })
     .eq('race_id', data.race_id)
+    .or('status.is.null,status.eq.FINISHER')
+    .gt('time_in_seconds', 0)
     .lt('time_in_seconds', data.time_in_seconds);
 
   return {
     ...data,
+    isFinisher,
     vietnam_rank: (count || 0) + 1
   };
 }
@@ -85,7 +92,16 @@ export default async function CertificatePage({ params }: { params: Promise<{ id
         </div>
 
         {/* Client Component for Downloadable Certificate */}
-        <CertificateDownloader athlete={athlete} race={race} result={result} />
+        {result.isFinisher ? (
+          <CertificateDownloader athlete={athlete} race={race} result={result} />
+        ) : (
+          <div className="relative z-10 max-w-md text-center bg-[#1a1a1a] border border-[#333] p-8">
+            <p className="text-white font-bold text-lg">{athlete.full_name} — {race.race_name}</p>
+            <p className="text-gray-400 mt-3 text-sm">
+              Kết quả: <span className="text-white font-bold">{result.status || 'DNF'}</span>. Chứng nhận thành tích chỉ cấp cho vận động viên hoàn thành giải.
+            </p>
+          </div>
+        )}
 
       </main>
     </>

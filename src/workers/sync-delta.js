@@ -11,6 +11,7 @@ const fs = require('fs');
 const path = require('path');
 require('dotenv').config({ path: '.env.local' });
 const { classifyDistance, delay, fetchJsonWithRetry, fetchRanking, fetchSeasonResults, buildResultRow } = require('./lib/ironman-sync');
+const { locationFor } = require('./lib/race-locations');
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -268,11 +269,13 @@ async function apply() {
           brand: 'Ironman',
           ironman_event_id: race.ironman_event_id,
           distance_type: race.distance_type,
-          event_date: race.event_date ? race.event_date.slice(0, 10) : null
+          event_date: race.event_date ? race.event_date.slice(0, 10) : null,
+          location: locationFor(race.race_name, plan.year)
         }).select('id').single();
         if (error) { log(`  ERROR inserting race ${race.race_name}: ${error.message}`); failedRows++; continue; }
         raceId = data.id;
         log(`  🆕 Race: ${race.race_name} (${race.distance_type})`);
+        if (!locationFor(race.race_name, plan.year)) log(`  ⚠️ Chưa có địa điểm cho ${race.race_name} — bổ sung vào lib/race-locations.js`);
       }
       raceIds.set(race.ironman_event_id, raceId);
     }
