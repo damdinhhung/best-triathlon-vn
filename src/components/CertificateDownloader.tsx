@@ -2,16 +2,19 @@
 
 import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Montserrat } from 'next/font/google';
-import { toPng } from 'html-to-image';
+import { toJpeg } from 'html-to-image';
 import { Download, Loader2, CalendarDays, MapPin } from 'lucide-react';
 
 const montserrat = Montserrat({ subsets: ['latin', 'vietnamese'], style: ['normal', 'italic'] });
 
-// Kích thước gốc của ảnh mẫu public/certificate/template.png — mọi tọa độ bên dưới tính theo pixel của ảnh này
+// Hệ tọa độ đặt chữ: khung 864×1536 (mẫu thiết kế ban đầu) — các ô bên dưới tính theo hệ này.
+// Ảnh mẫu thực tế public/certificate/template.png (1120×1996) cùng bố cục, chỉ lớn hơn.
 const W = 864;
 const H = 1536;
-// File tải về có chiều ngang 1728px (gấp đôi ảnh mẫu)
-const EXPORT_WIDTH = 1728;
+const TEMPLATE_W = 1120;
+const TEMPLATE_H = 1996;
+// File tải về có chiều ngang gấp đôi ảnh mẫu
+const EXPORT_WIDTH = TEMPLATE_W * 2;
 
 // Đặt một ô theo tọa độ pixel trên ảnh mẫu; co giãn theo khung hiển thị
 function box(x0: number, y0: number, x1: number, y1: number): CSSProperties {
@@ -83,8 +86,11 @@ export default function CertificateDownloader({ athlete, race, result }: { athle
       await Promise.all([...node.querySelectorAll('img')].map(img => img.decode().catch(() => undefined)));
       await document.fonts.ready;
 
-      const dataUrl = await toPng(node, {
+      // JPEG thay vì PNG: nền mẫu nhiều chi tiết nên PNG 2240px nặng ~10MB, JPEG nhẹ hơn nhiều mà vẫn nét
+      const dataUrl = await toJpeg(node, {
         cacheBust: true,
+        quality: 0.92,
+        backgroundColor: '#050505',
         pixelRatio: EXPORT_WIDTH / node.offsetWidth,
       });
 
@@ -95,7 +101,7 @@ export default function CertificateDownloader({ athlete, race, result }: { athle
 
       const link = document.createElement('a');
       const safeName = athlete.full_name.replace(/[^a-z0-9]/gi, '_').toLowerCase();
-      link.download = `BestTriathlon_${safeName}_${race.race_year}.png`;
+      link.download = `BestTriathlon_${safeName}_${race.race_year}.jpg`;
       link.href = blobUrl;
       document.body.appendChild(link);
       link.click();
@@ -116,7 +122,7 @@ export default function CertificateDownloader({ athlete, race, result }: { athle
         <div
           ref={certificateRef}
           className={montserrat.className}
-          style={{ position: 'relative', width: '100%', aspectRatio: `${W} / ${H}`, containerType: 'inline-size', overflow: 'hidden', backgroundColor: '#050505' }}
+          style={{ position: 'relative', width: '100%', aspectRatio: `${TEMPLATE_W} / ${TEMPLATE_H}`, containerType: 'inline-size', overflow: 'hidden', backgroundColor: '#050505' }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/certificate/template.png" alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} />
@@ -177,9 +183,9 @@ export default function CertificateDownloader({ athlete, race, result }: { athle
           <Value style={box(587, 1071, 797, 1114)} size={px(30)}>{formatRank(result.vietnam_rank)}</Value>
 
           {/* Bơi | Đạp | Chạy */}
-          <Value style={box(61, 1244, 271, 1296)} size={px(34)}>{formatTime(result.swim_time)}</Value>
-          <Value style={box(328, 1244, 538, 1296)} size={px(34)}>{formatTime(result.bike_time)}</Value>
-          <Value style={box(594, 1244, 804, 1296)} size={px(34)}>{formatTime(result.run_time)}</Value>
+          <Value style={box(61, 1247, 271, 1299)} size={px(34)}>{formatTime(result.swim_time)}</Value>
+          <Value style={box(328, 1247, 538, 1299)} size={px(34)}>{formatTime(result.bike_time)}</Value>
+          <Value style={box(594, 1247, 804, 1299)} size={px(34)}>{formatTime(result.run_time)}</Value>
         </div>
       </div>
 
