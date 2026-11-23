@@ -2,7 +2,7 @@
 
 import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Montserrat } from 'next/font/google';
-import { toJpeg } from 'html-to-image';
+import { toCanvas } from 'html-to-image';
 import { Download, Loader2, CalendarDays, MapPin } from 'lucide-react';
 
 const montserrat = Montserrat({ subsets: ['latin', 'vietnamese'], style: ['normal', 'italic'] });
@@ -15,6 +15,21 @@ const TEMPLATE_W = 1120;
 const TEMPLATE_H = 1996;
 // File tải về có chiều ngang gấp đôi ảnh mẫu
 const EXPORT_WIDTH = TEMPLATE_W * 2;
+
+const MAX_RENDERS = 5;
+
+// Ảnh nền đã được vẽ chưa? Vùng logo + tiêu đề (12–90% ngang, 6–19% dọc) không có chữ chồng lên;
+// nếu thiếu nền thì vùng này chỉ còn màu nền #050505 (độ sáng ~5).
+function hasBackground(canvas: HTMLCanvasElement) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return true;
+  const x = Math.round(canvas.width * 0.12), y = Math.round(canvas.height * 0.06);
+  const w = Math.round(canvas.width * 0.78), h = Math.round(canvas.height * 0.13);
+  const data = ctx.getImageData(x, y, w, h).data;
+  let sum = 0, n = 0;
+  for (let i = 0; i < data.length; i += 4 * 97) { sum += data[i] + data[i + 1] + data[i + 2]; n += 3; }
+  return n > 0 && sum / n > 20;
+}
 
 // Đặt một ô theo tọa độ pixel trên ảnh mẫu; co giãn theo khung hiển thị
 function box(x0: number, y0: number, x1: number, y1: number): CSSProperties {
@@ -86,17 +101,25 @@ export default function CertificateDownloader({ athlete, race, result }: { athle
       await Promise.all([...node.querySelectorAll('img')].map(img => img.decode().catch(() => undefined)));
       await document.fonts.ready;
 
-      // JPEG thay vì PNG: nền mẫu nhiều chi tiết nên PNG 2240px nặng ~10MB, JPEG nhẹ hơn nhiều mà vẫn nét
-      const dataUrl = await toJpeg(node, {
-        cacheBust: true,
-        quality: 0.92,
+      // Không dùng cacheBust: giữ nguyên URL ảnh nền để các lần xuất lại dùng được bản đã nạp.
+      const render = () => toCanvas(node, {
         backgroundColor: '#050505',
         pixelRatio: EXPORT_WIDTH / node.offsetWidth,
       });
 
-      // Safari không kích hoạt tải file đáng tin cậy với data: URI dài (ảnh pixelRatio 2 khá nặng).
-      // Chuyển sang blob: URL để tải được trên mọi trình duyệt, kể cả Safari/WebKit.
-      const blob = await (await fetch(dataUrl)).blob();
+      // Safari/iPhone (WebKit) nạp font và ảnh nền bên trong SVG bất đồng bộ: mỗi lần xuất chỉ
+      // nạp thêm được một phần (lần 1 thiếu cả font lẫn nền, lần 2 vẫn thiếu nền...).
+      // Xuất lại đến khi vùng logo/tiêu đề phía trên (không có chữ chồng) thực sự có hình nền.
+      let canvas = await render();
+      for (let attempt = 1; attempt < MAX_RENDERS && !hasBackground(canvas); attempt++) {
+        canvas = await render();
+      }
+      if (!hasBackground(canvas)) throw new Error('Không tải được hình nền chứng nhận, vui lòng thử lại.');
+
+      // JPEG thay vì PNG: nền mẫu nhiều chi tiết nên PNG 2240px nặng ~10MB, JPEG nhẹ hơn nhiều mà vẫn nét.
+      // Dùng blob: URL (không dùng data: URI dài) để tải được trên mọi trình duyệt, kể cả Safari.
+      const blob = await new Promise<Blob>((resolve, reject) =>
+        canvas.toBlob(b => (b ? resolve(b) : reject(new Error('Không tạo được ảnh'))), 'image/jpeg', 0.92));
       const blobUrl = URL.createObjectURL(blob);
 
       const link = document.createElement('a');
