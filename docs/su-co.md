@@ -20,7 +20,7 @@ Chạy `npm run purge`, rồi tải lại trang. Vẫn chưa thấy thì kiểm 
 | Thông báo | Nguyên nhân | Cách xử lý |
 |---|---|---|
 | `API returned HTML... 403` | Ironman chặn | [Khi Ironman chặn](cap-nhat-du-lieu.md#khi-ironman-chặn) |
-| `Invalid API key` | Khóa sai hoặc đã bị thu hồi | Hỏi Hưng |
+| `Invalid API key` hoặc `kiểm tra lại khóa Supabase` | Khóa sai hoặc đã bị thu hồi | Hỏi Hưng |
 | `supabaseUrl is required` | Thiếu `.env.local`, hoặc chạy lệnh ngoài thư mục gốc của repo | Kiểm tra lại cả hai |
 | `SAO LƯU LỖI` | Bản sao lưu không đủ, `sync:apply` dừng và chưa ghi gì | Chạy lại, vẫn lỗi thì báo Hưng |
 

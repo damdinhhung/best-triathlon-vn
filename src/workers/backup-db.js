@@ -11,7 +11,7 @@ const PAGE = 1000; // Supabase trả tối đa 1000 dòng mỗi lần
 
 async function dump(table) {
   const { count, error: countError } = await supabase.from(table).select('*', { count: 'exact', head: true });
-  if (countError || count === null) throw new Error(`${table}: ${countError?.message || 'không đếm được số dòng'}`);
+  if (countError || count === null) throw new Error(`${table}: ${countError?.message || 'không đọc được bảng, kiểm tra lại khóa Supabase trong .env.local'}`);
   const rows = [];
   for (let from = 0; ; from += PAGE) {
     const { data, error } = await supabase.from(table).select('*').order('id').range(from, from + PAGE - 1);
