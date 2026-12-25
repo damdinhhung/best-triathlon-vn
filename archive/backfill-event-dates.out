@@ -1,0 +1,12 @@
+◇ injected env (6) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+- [2026-11-18T03:46:39.562Z] ========================================
+- [2026-11-18T03:46:40.371Z] Backfill event_date: 385 races without date
+- [2026-11-18T03:49:15.662Z]   ... 50/385 races checked, 48 filled.
+- [2026-11-18T03:51:46.137Z]   ... 100/385 races checked, 96 filled.
+- [2026-11-18T03:54:05.513Z]   ... 150/385 races checked, 142 filled.
+- [2026-11-18T03:56:43.952Z]   ... 200/385 races checked, 190 filled.
+- [2026-11-18T03:59:21.666Z]   ... 250/385 races checked, 236 filled.
+- [2026-11-18T04:02:02.012Z]   ... 300/385 races checked, 285 filled.
+- [2026-11-18T04:04:36.891Z]   ... 350/385 races checked, 335 filled.
+- [2026-11-18T04:06:26.055Z] Backfill DONE: 370 filled, 15 without date.
+- [2026-11-18T04:06:26.058Z]   Không tìm được ngày: 2026 IRONMAN Switzerland Thun | 2026 IRONMAN Frankfurt | 2026 IRONMAN 70.3 Muscat | 2022 Rock 'n' Roll San Antonio Half Marathon | 2019 IRONMAN 70.3 World Championship (Women) | 2019 Rock 'n' Roll Arizona Marathon | 2019 IRONMAN 70.3 Eagleman | 2021 IRONMAN Emilia Romagna | 2026 IRONMAN 70.3 Colombo | 2025 IRONMAN 70.3 Augusta | 2026 IRONMAN New Zealand | 2026 IRONMAN UK Leeds | 2026 IRONMAN 70.3 Davao | 2026 Rock 'n' Roll San Jose Half Marathon | 2022 IRONMAN 70.3 Subic Bay

@@ -19,7 +19,7 @@ const supabase = createClient(
 );
 
 const YEAR = Number(process.env.SYNC_YEAR) || new Date().getFullYear();
-const LOG_FILE = path.join(__dirname, '../../..', 'SYNC_STATUS.md');
+const LOG_FILE = path.join(__dirname, '../..', 'SYNC_STATUS.md');
 const PLAN_FILE = path.join(__dirname, '../..', 'sync-delta-plan.json');
 
 function log(msg) {

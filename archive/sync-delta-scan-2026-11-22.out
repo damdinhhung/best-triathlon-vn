@@ -1,0 +1,27 @@
+◇ injected env (6) from .env.local // tip: ⌘ override existing { override: true }
+- [2026-11-22T03:49:00.783Z] ========================================
+- [2026-11-22T03:49:00.783Z] Delta sync SCAN for 2026 (dry-run, không ghi DB)
+- [2026-11-22T03:49:18.019Z] Ranking 2026: 903/903 rows.
+- [2026-11-22T03:49:22.155Z] Athletes to scan: 988 (ranking 899 + DB-only 89), new athletes in ranking: 0
+- [2026-11-22T03:52:34.194Z]   ... 50/988 scanned, 1 new results so far.
+- [2026-11-22T03:55:41.054Z]   ... 100/988 scanned, 2 new results so far.
+- [2026-11-22T03:58:55.518Z]   ... 150/988 scanned, 2 new results so far.
+- [2026-11-22T04:02:04.622Z]   ... 200/988 scanned, 2 new results so far.
+- [2026-11-22T04:05:16.072Z]   ... 250/988 scanned, 2 new results so far.
+- [2026-11-22T04:08:25.618Z]   ... 300/988 scanned, 2 new results so far.
+- [2026-11-22T04:11:42.196Z]   ... 350/988 scanned, 2 new results so far.
+- [2026-11-22T04:14:56.374Z]   ... 400/988 scanned, 2 new results so far.
+- [2026-11-22T04:18:10.354Z]   ... 450/988 scanned, 2 new results so far.
+- [2026-11-22T04:21:25.290Z]   ... 500/988 scanned, 2 new results so far.
+- [2026-11-22T04:24:36.166Z]   ... 550/988 scanned, 2 new results so far.
+- [2026-11-22T04:27:49.909Z]   ... 600/988 scanned, 2 new results so far.
+- [2026-11-22T04:31:05.192Z]   ... 650/988 scanned, 2 new results so far.
+- [2026-11-22T04:34:30.408Z]   ... 700/988 scanned, 2 new results so far.
+- [2026-11-22T04:37:50.201Z]   ... 750/988 scanned, 2 new results so far.
+- [2026-11-22T04:41:00.352Z]   ... 800/988 scanned, 2 new results so far.
+- [2026-11-22T04:44:19.367Z]   ... 850/988 scanned, 2 new results so far.
+- [2026-11-22T04:47:39.416Z]   ... 900/988 scanned, 2 new results so far.
+- [2026-11-22T04:50:47.679Z]   ... 950/988 scanned, 11 new results so far.
+- [2026-11-22T04:53:14.304Z] AUGMENT: +0 results from race results, 0 names filled, 9 dropped (không đại diện VN).
+- [2026-11-22T04:53:14.307Z] SCAN DONE: 2 new results, 0 new races, 0 new athletes, 0 blank names, 0 failed.
+- [2026-11-22T04:53:14.308Z] Plan saved to sync-delta-plan.json — review rồi chạy lại với --apply.

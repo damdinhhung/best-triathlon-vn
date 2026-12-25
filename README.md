@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BestTriathlon.vn
 
-## Getting Started
+Website thành tích và xếp hạng VĐV triathlon Việt Nam: https://besttriathlon.vn
 
-First, run the development server:
+Code và dữ liệu thuộc sở hữu của Hưng. Repo riêng tư, chỉ dùng cho việc vận hành BestTriathlon.vn.
+
+## Cài đặt lần đầu
+
+Cần Node.js 22 và khóa Supabase do Hưng cấp riêng.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/damdinhhung/web-app.git
+cd web-app
+npm install
+cp .env.example .env.local   # rồi điền SUPABASE_SERVICE_ROLE_KEY
+npm run backup               # thử kết nối: chỉ đọc DB, in ra số dòng từng bảng
+npm run dev                  # mở http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Site chạy trên máy cũng dùng DB thật.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Lệnh thường dùng
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Lệnh | Tác dụng |
+|---|---|
+| `npm run backup` | Sao lưu DB vào thư mục `backups/` |
+| `npm run sync:scan` | Quét kết quả mới từ Ironman, chỉ tạo bản xem trước (khoảng 1 tiếng) |
+| `npm run sync:apply` | Sao lưu rồi ghi bản xem trước đã duyệt vào DB |
+| `npm run purge` | Xóa cache để site hiện dữ liệu mới |
+| `npm run build` | Kiểm tra code trước khi gửi pull request |
 
-## Learn More
+## Tài liệu
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [AGENTS.md](AGENTS.md): quy tắc cho AI agent, đọc đầu tiên
+- [docs/cap-nhat-du-lieu.md](docs/cap-nhat-du-lieu.md): cập nhật giải, kết quả, VĐV
+- [docs/kien-truc.md](docs/kien-truc.md): cấu trúc code, bảng dữ liệu, deploy
+- [docs/su-co.md](docs/su-co.md): xử lý sự cố

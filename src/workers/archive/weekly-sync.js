@@ -5,7 +5,7 @@ const { createClient } = require('@supabase/supabase-js');
 const fs = require('fs');
 const path = require('path');
 require('dotenv').config({ path: '.env.local' });
-const { syncAthletesForYear, syncDetailedResultsForYear } = require('./lib/ironman-sync');
+const { syncAthletesForYear, syncDetailedResultsForYear } = require('../lib/ironman-sync');
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,

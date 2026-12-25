@@ -1,0 +1,409 @@
+{
+  "year": 2026,
+  "scannedAt": "2026-11-23T03:39:26.927Z",
+  "scanned": 988,
+  "failed": [],
+  "newResults": [
+    {
+      "athlete": {
+        "contact_id": "8D7024C5-095A-486E-A880-6354F360B067",
+        "athlete_id": "031d2309-6e55-4c5a-88fc-b0e2f05682e4",
+        "full_name": "My Nguyen Thi Tra",
+        "country_code": "VN",
+        "gender": "F",
+        "on_ranking": true
+      },
+      "race": {
+        "ironman_event_id": "9c725600-7360-4ffe-baba-42836b11e72c",
+        "race_name": "2026 IRONMAN 70.3 Langkawi",
+        "event_date": "2026-11-21T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "ab98376d-ea79-49aa-bc9b-9ce4e67b940e",
+        "time_converted": "5:17:53",
+        "time_in_seconds": 19073,
+        "status": "FINISHER",
+        "points": 3114,
+        "age_group": "F30-34",
+        "age_group_rank": 2,
+        "gender_rank": 4,
+        "swim_time": "0:30:04",
+        "bike_time": "2:55:26",
+        "run_time": "1:47:26",
+        "t1_time": "0:03:12",
+        "t2_time": "0:01:44",
+        "swim_rank": 2,
+        "bike_rank": 2,
+        "run_rank": 2,
+        "bib": "1007"
+      },
+      "vn_confirmed": true
+    },
+    {
+      "athlete": {
+        "contact_id": "EC6F26AD-6C58-44F0-8DCD-D72F3F9FBA18",
+        "athlete_id": "85f1a38e-b636-47ce-9e0b-4ee41d8336d4",
+        "full_name": "Nghia Nguyen",
+        "country_code": "VN",
+        "gender": "M",
+        "on_ranking": true
+      },
+      "race": {
+        "ironman_event_id": "d5c48d6f-9ad3-468b-8f6e-71653184fbac",
+        "race_name": "2026 IRONMAN Malaysia",
+        "event_date": "2026-11-21T00:00:00Z",
+        "distance_type": "140.6",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "bd2f7787-3097-4a81-9235-093653099c0e",
+        "time_converted": "12:25:24",
+        "time_in_seconds": 44724,
+        "status": "FINISHER",
+        "points": 2876,
+        "age_group": "M45-49",
+        "age_group_rank": 20,
+        "gender_rank": 114,
+        "swim_time": "1:23:57",
+        "bike_time": "6:08:53",
+        "run_time": "4:42:23",
+        "t1_time": "0:06:19",
+        "t2_time": "0:03:53",
+        "swim_rank": 30,
+        "bike_rank": 25,
+        "run_rank": 20,
+        "bib": "490"
+      },
+      "vn_confirmed": true
+    },
+    {
+      "athlete": {
+        "contact_id": "21C5CB64-2800-4399-ACB4-DD22250B122B",
+        "athlete_id": "022e6f6a-92b5-4f1f-ad78-7a81523cd1f3",
+        "full_name": "Eric Hùng Nguyễn",
+        "country_code": "VN",
+        "gender": "M",
+        "on_ranking": true
+      },
+      "race": {
+        "ironman_event_id": "d5c48d6f-9ad3-468b-8f6e-71653184fbac",
+        "race_name": "2026 IRONMAN Malaysia",
+        "event_date": "2026-11-21T00:00:00Z",
+        "distance_type": "140.6",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "25186e36-0426-4cbd-9b33-dce2c7acdc80",
+        "time_converted": "12:44:02",
+        "time_in_seconds": 45842,
+        "status": "FINISHER",
+        "points": 2653,
+        "age_group": "M45-49",
+        "age_group_rank": 24,
+        "gender_rank": 130,
+        "swim_time": "1:37:11",
+        "bike_time": "6:25:19",
+        "run_time": "4:31:33",
+        "t1_time": "0:05:48",
+        "t2_time": "0:04:10",
+        "swim_rank": 43,
+        "bike_rank": 34,
+        "run_rank": 24,
+        "bib": "138"
+      },
+      "vn_confirmed": true
+    },
+    {
+      "athlete": {
+        "contact_id": "BC118EBD-D268-4F10-BA06-4E11C2A77CB3",
+        "athlete_id": "b6219fa4-4adf-4ca4-9c66-2b6e4b7a8bda",
+        "full_name": "Nha Lu Thanh",
+        "country_code": "VN",
+        "gender": "M",
+        "on_ranking": true
+      },
+      "race": {
+        "ironman_event_id": "d5c48d6f-9ad3-468b-8f6e-71653184fbac",
+        "race_name": "2026 IRONMAN Malaysia",
+        "event_date": "2026-11-21T00:00:00Z",
+        "distance_type": "140.6",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "bc0938de-7c90-4cbf-9ba6-6787ad58ba2b",
+        "time_converted": "13:32:42",
+        "time_in_seconds": 48762,
+        "status": "FINISHER",
+        "points": 2069,
+        "age_group": "M45-49",
+        "age_group_rank": 32,
+        "gender_rank": 179,
+        "swim_time": "1:47:56",
+        "bike_time": "6:53:00",
+        "run_time": "4:40:46",
+        "t1_time": "0:07:46",
+        "t2_time": "0:03:14",
+        "swim_rank": 47,
+        "bike_rank": 43,
+        "run_rank": 32,
+        "bib": "186"
+      },
+      "vn_confirmed": true
+    },
+    {
+      "athlete": {
+        "contact_id": "5CC0AE26-861A-43AF-9007-C7B40B6B9DFD",
+        "athlete_id": "d082bb55-008e-4121-885e-8ecf9eead77f",
+        "full_name": "Van Hoang Truong To",
+        "country_code": "VN",
+        "gender": "F",
+        "on_ranking": true
+      },
+      "race": {
+        "ironman_event_id": "9c725600-7360-4ffe-baba-42836b11e72c",
+        "race_name": "2026 IRONMAN 70.3 Langkawi",
+        "event_date": "2026-11-21T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "26be4097-05ad-4794-abfe-f43f8afab1d8",
+        "time_converted": "7:35:56",
+        "time_in_seconds": 27356,
+        "status": "FINISHER",
+        "points": 1847,
+        "age_group": "F45-49",
+        "age_group_rank": 9,
+        "gender_rank": 59,
+        "swim_time": "0:48:04",
+        "bike_time": "3:42:30",
+        "run_time": "2:56:01",
+        "t1_time": "0:05:47",
+        "t2_time": "0:03:34",
+        "swim_rank": 9,
+        "bike_rank": 7,
+        "run_rank": 9,
+        "bib": "1466"
+      },
+      "vn_confirmed": true
+    },
+    {
+      "athlete": {
+        "contact_id": "204059C1-D0E7-43D4-BED3-E065BE8DC36F",
+        "athlete_id": "39d4d883-bc94-459a-8d87-0ac8982d793c",
+        "full_name": "Duc Dinh Van",
+        "country_code": "VN",
+        "gender": "M",
+        "on_ranking": true
+      },
+      "race": {
+        "ironman_event_id": "d5c48d6f-9ad3-468b-8f6e-71653184fbac",
+        "race_name": "2026 IRONMAN Malaysia",
+        "event_date": "2026-11-21T00:00:00Z",
+        "distance_type": "140.6",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "aa903c92-dd1e-4109-a93a-315cdb09784c",
+        "time_converted": "15:17:55",
+        "time_in_seconds": 55075,
+        "status": "FINISHER",
+        "points": 1061,
+        "age_group": "M35-39",
+        "age_group_rank": 42,
+        "gender_rank": 280,
+        "swim_time": "1:38:18",
+        "bike_time": "7:46:02",
+        "run_time": "5:38:55",
+        "t1_time": "0:08:15",
+        "t2_time": "0:06:25",
+        "swim_rank": 46,
+        "bike_rank": 55,
+        "run_rank": 42,
+        "bib": "341"
+      },
+      "vn_confirmed": true
+    },
+    {
+      "athlete": {
+        "contact_id": "700D7FD5-5B53-4F10-9140-EE6B361EA792",
+        "athlete_id": "1db4729e-aa8b-40ae-b582-4642b2b6161c",
+        "full_name": "Jeong-Shin Park",
+        "country_code": "VN",
+        "gender": "M",
+        "on_ranking": true
+      },
+      "race": {
+        "ironman_event_id": "9c725600-7360-4ffe-baba-42836b11e72c",
+        "race_name": "2026 IRONMAN 70.3 Langkawi",
+        "event_date": "2026-11-21T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "5f1d5b23-ec04-4ebd-84ae-9b3cc76c00c4",
+        "time_converted": "7:32:13",
+        "time_in_seconds": 27133,
+        "status": "FINISHER",
+        "points": 700,
+        "age_group": "M50-54",
+        "age_group_rank": 32,
+        "gender_rank": 317,
+        "swim_time": "0:46:32",
+        "bike_time": "3:35:52",
+        "run_time": "2:54:45",
+        "t1_time": "0:10:18",
+        "t2_time": "0:04:46",
+        "swim_rank": 31,
+        "bike_rank": 35,
+        "run_rank": 32,
+        "bib": "1519"
+      },
+      "vn_confirmed": true
+    },
+    {
+      "athlete": {
+        "contact_id": "7DAB0380-A503-4911-AE31-849E80309948",
+        "athlete_id": "1fc2cc11-5e66-451a-bed8-37e264afe808",
+        "full_name": "Hung Thai",
+        "country_code": "VN",
+        "gender": "M",
+        "on_ranking": true
+      },
+      "race": {
+        "ironman_event_id": "d5c48d6f-9ad3-468b-8f6e-71653184fbac",
+        "race_name": "2026 IRONMAN Malaysia",
+        "event_date": "2026-11-21T00:00:00Z",
+        "distance_type": "140.6",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "e1e210ab-1f33-41a6-88a9-53c3736af28c",
+        "time_converted": null,
+        "time_in_seconds": 0,
+        "status": "DNF",
+        "points": 0,
+        "age_group": "M45-49",
+        "age_group_rank": 99999,
+        "gender_rank": 99999,
+        "swim_time": "1:50:38",
+        "bike_time": null,
+        "run_time": null,
+        "t1_time": "0:14:11",
+        "t2_time": "0:00:00",
+        "swim_rank": 99999,
+        "bike_rank": 99999,
+        "run_rank": 99999,
+        "bib": "477"
+      },
+      "vn_confirmed": true
+    },
+    {
+      "athlete": {
+        "contact_id": "CE4D5F70-57DF-4476-978F-4E81240A4267",
+        "athlete_id": null,
+        "full_name": "Minh Hải Bùi",
+        "country_code": "VN",
+        "gender": "M",
+        "on_ranking": false
+      },
+      "race": {
+        "ironman_event_id": "d5c48d6f-9ad3-468b-8f6e-71653184fbac",
+        "race_name": "2026 IRONMAN Malaysia",
+        "event_date": "2026-11-21T00:00:00Z",
+        "distance_type": "140.6",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "b13df9d0-1007-4b7f-b9e8-50825f7ec771",
+        "time_converted": null,
+        "status": "DNF",
+        "points": 0,
+        "age_group": "M40-44",
+        "age_group_rank": 99999,
+        "gender_rank": 99999,
+        "swim_time": "1:50:37",
+        "bike_time": "8:22:32",
+        "run_time": null,
+        "t1_time": "0:14:02",
+        "t2_time": "0:07:05",
+        "swim_rank": 99999,
+        "bike_rank": 99999,
+        "run_rank": 99999,
+        "bib": "402"
+      },
+      "vn_confirmed": true,
+      "source": "race_results"
+    },
+    {
+      "athlete": {
+        "contact_id": "E0B75A04-19E0-40E9-9272-36126C9F1318",
+        "athlete_id": "850912d5-ae15-436a-9cbd-9f86c1ff7829",
+        "full_name": "Giang Le",
+        "on_ranking": false
+      },
+      "race": {
+        "ironman_event_id": "d5c48d6f-9ad3-468b-8f6e-71653184fbac",
+        "race_name": "2026 IRONMAN Malaysia",
+        "event_date": "2026-11-21T00:00:00Z",
+        "distance_type": "140.6",
+        "in_db": false
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "d31231c2-284c-4be0-8cd4-ed93f0a68584",
+        "time_converted": null,
+        "status": "DNF",
+        "points": 0,
+        "age_group": "M40-44",
+        "age_group_rank": 99999,
+        "gender_rank": 99999,
+        "swim_time": "2:00:33",
+        "bike_time": null,
+        "run_time": null,
+        "t1_time": "0:11:51",
+        "t2_time": "0:00:00",
+        "swim_rank": 99999,
+        "bike_rank": 99999,
+        "run_rank": 99999,
+        "bib": "423"
+      },
+      "vn_confirmed": true,
+      "source": "race_results"
+    }
+  ],
+  "excluded": [
+    "Hawkins Pham @ 2026 IRONMAN 70.3 Phu Quoc",
+    "Hiroshi Kozuki @ 2026 IRONMAN 70.3 Phu Quoc",
+    "Matan Nemenoff @ 2026 IRONMAN 70.3 Phu Quoc",
+    "Matan Nemenoff @ 2026 IRONMAN 70.3 World Championship - Men",
+    "Simon Hoare @ 2026 IRONMAN 70.3 Phu Quoc",
+    "Kenny Nguyen @ 2026 IRONMAN 70.3 Santa Cruz",
+    "Kenny Nguyen @ 2026 Rock 'n' Roll San Jose Half Marathon",
+    "Masanori Sakurai @ 2026 IRONMAN Japan South Hokkaido",
+    "Masanori Sakurai @ 2026 IRONMAN 70.3 Phu Quoc",
+    "Trinh Nguyen @ 2026 IRONMAN 70.3 Phu Quoc (trùng contact, M60-64)",
+    "Thu Phan @ 2026 IRONMAN 70.3 Phu Quoc (trùng contact, M45-49 DNS)"
+  ]
+}

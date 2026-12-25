@@ -1,0 +1,29 @@
+◇ injected env (6) from .env.local // tip: ⌘ enable debugging { debug: true }
+- [2026-11-23T02:19:23.349Z] ========================================
+- [2026-11-23T02:19:23.352Z] Delta sync SCAN for 2026 (dry-run, không ghi DB)
+- [2026-11-23T02:19:37.098Z] Ranking 2026: 903/903 rows.
+- [2026-11-23T02:19:39.514Z] Athletes to scan: 988 (ranking 899 + DB-only 89), new athletes in ranking: 0
+- [2026-11-23T02:22:37.003Z]   ... 50/988 scanned, 6 new results so far.
+- [2026-11-23T02:25:49.018Z]   ... 100/988 scanned, 7 new results so far.
+- [2026-11-23T02:28:55.969Z]   ... 150/988 scanned, 8 new results so far.
+- [2026-11-23T02:31:59.787Z]   ... 200/988 scanned, 8 new results so far.
+- [2026-11-23T02:35:09.428Z]   ... 250/988 scanned, 8 new results so far.
+- [2026-11-23T02:38:13.758Z]   ... 300/988 scanned, 8 new results so far.
+- [2026-11-23T02:41:23.235Z]   ... 350/988 scanned, 8 new results so far.
+- [2026-11-23T02:44:34.991Z]   ... 400/988 scanned, 9 new results so far.
+- [2026-11-23T02:47:39.813Z]   ... 450/988 scanned, 9 new results so far.
+- [2026-11-23T02:50:52.082Z]   ... 500/988 scanned, 9 new results so far.
+- [2026-11-23T02:53:58.950Z]   ... 550/988 scanned, 9 new results so far.
+- [2026-11-23T02:57:04.634Z]   ... 600/988 scanned, 10 new results so far.
+- [2026-11-23T03:00:14.243Z]   ... 650/988 scanned, 10 new results so far.
+- [2026-11-23T03:03:24.634Z]   ... 700/988 scanned, 10 new results so far.
+- [2026-11-23T03:06:35.015Z]   ... 750/988 scanned, 10 new results so far.
+- [2026-11-23T03:09:43.837Z]   ... 800/988 scanned, 10 new results so far.
+- [2026-11-23T03:12:48.873Z]   ... 850/988 scanned, 10 new results so far.
+- [2026-11-23T03:24:57.639Z]   ... 900/988 scanned, 10 new results so far.
+- [2026-11-23T03:36:52.587Z]   ... 950/988 scanned, 19 new results so far.
+- [2026-11-23T03:39:22.832Z]   Race results 2026 IRONMAN 70.3 Langkawi: 3 VN rows.
+- [2026-11-23T03:39:24.924Z]   Race results 2026 IRONMAN Malaysia: 7 VN rows.
+- [2026-11-23T03:39:26.926Z] AUGMENT: +2 results from race results, 0 names filled, 9 dropped (không đại diện VN).
+- [2026-11-23T03:39:26.928Z] SCAN DONE: 12 new results, 2 new races, 1 new athletes, 0 blank names, 0 failed.
+- [2026-11-23T03:39:26.928Z] Plan saved to sync-delta-plan.json — review rồi chạy lại với --apply.

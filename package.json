@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "backup": "node src/workers/backup-db.js",
+    "sync:scan": "node src/workers/sync-delta.js",
+    "sync:apply": "node src/workers/backup-db.js && node src/workers/sync-delta.js --apply",
+    "purge": "curl -fsS https://besttriathlon.vn/api/revalidate"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.105.3",

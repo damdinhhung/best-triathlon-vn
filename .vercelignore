@@ -7,3 +7,7 @@ node_modules
 sync-delta-plan*.json
 sync_state_*.json
 old_data
+archive
+backups
+docs
+SYNC_STATUS.md

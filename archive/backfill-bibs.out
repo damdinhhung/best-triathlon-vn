@@ -1,0 +1,9 @@
+◇ injected env (6) from .env.local // tip: ⌘ suppress logs { quiet: true }
+- [2026-11-21T03:40:30.721Z] ========================================
+- [2026-11-21T03:40:30.948Z] Backfill BIB: 204 races with results missing BIB
+- [2026-11-21T03:54:30.702Z]   ERROR 2026 City2Surf: API returned HTML (rate limited?). Status: 502
+- [2026-11-21T03:59:09.794Z]   ... 50/204 races, 1149 BIBs filled.
+- [2026-11-21T04:04:42.605Z]   ... 100/204 races, 2556 BIBs filled.
+- [2026-11-21T04:09:01.405Z]   ... 150/204 races, 3297 BIBs filled.
+- [2026-11-21T04:33:05.562Z]   ... 200/204 races, 3547 BIBs filled.
+- [2026-11-21T04:33:31.332Z] Backfill BIB DONE: 3560 filled, 1 races failed; results without BIB: 2755/6315.

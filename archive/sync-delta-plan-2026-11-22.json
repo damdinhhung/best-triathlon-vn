@@ -1,0 +1,95 @@
+{
+  "year": 2026,
+  "scannedAt": "2026-11-22T04:53:14.306Z",
+  "scanned": 988,
+  "failed": [],
+  "newResults": [
+    {
+      "athlete": {
+        "contact_id": "6EEB23CD-2923-4335-BBCA-8F463B074818",
+        "athlete_id": "d15eb225-23cf-402b-835e-e19fbd6d68e1",
+        "full_name": "Trinh Nguyen",
+        "country_code": "VN",
+        "gender": "F",
+        "on_ranking": true
+      },
+      "race": {
+        "ironman_event_id": "b1afb9c1-fa12-4c2f-8d1e-486e7427bd7a",
+        "race_name": "2026 IRONMAN 70.3 Phu Quoc",
+        "event_date": "2026-11-15T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": true
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "c73cadbb-d064-4222-8cdc-13f055329231",
+        "time_converted": "7:43:25",
+        "time_in_seconds": 27805,
+        "status": "FINISHER",
+        "points": 827,
+        "age_group": "M60-64",
+        "age_group_rank": 12,
+        "gender_rank": 504,
+        "swim_time": "0:59:21",
+        "bike_time": "3:01:53",
+        "run_time": "3:24:32",
+        "t1_time": "0:08:58",
+        "t2_time": "0:08:41",
+        "swim_rank": 11,
+        "bike_rank": 12,
+        "run_rank": 12,
+        "bib": "3586"
+      }
+    },
+    {
+      "athlete": {
+        "contact_id": "22EBDF6C-CDAC-F011-BBD3-000D3A5B50BA",
+        "athlete_id": "c146db2c-485d-4ff3-bff7-a46509631db6",
+        "full_name": "Thu Phan",
+        "country_code": "VN",
+        "gender": "F",
+        "on_ranking": true
+      },
+      "race": {
+        "ironman_event_id": "b1afb9c1-fa12-4c2f-8d1e-486e7427bd7a",
+        "race_name": "2026 IRONMAN 70.3 Phu Quoc",
+        "event_date": "2026-11-15T00:00:00Z",
+        "distance_type": "70.3",
+        "in_db": true
+      },
+      "row": {
+        "athlete_id": null,
+        "race_id": null,
+        "source_rank_id": "711f8076-2ce9-43eb-8943-b48218ca88c4",
+        "time_converted": null,
+        "time_in_seconds": 0,
+        "status": "DNS",
+        "points": 0,
+        "age_group": "M45-49",
+        "age_group_rank": 99999,
+        "gender_rank": 99999,
+        "swim_time": null,
+        "bike_time": null,
+        "run_time": null,
+        "t1_time": "0:00:00",
+        "t2_time": "0:00:00",
+        "swim_rank": 99999,
+        "bike_rank": 99999,
+        "run_rank": 99999,
+        "bib": "3011"
+      }
+    }
+  ],
+  "excluded": [
+    "Hawkins Pham @ 2026 IRONMAN 70.3 Phu Quoc",
+    "Hiroshi Kozuki @ 2026 IRONMAN 70.3 Phu Quoc",
+    "Matan Nemenoff @ 2026 IRONMAN 70.3 Phu Quoc",
+    "Matan Nemenoff @ 2026 IRONMAN 70.3 World Championship - Men",
+    "Simon Hoare @ 2026 IRONMAN 70.3 Phu Quoc",
+    "Kenny Nguyen @ 2026 IRONMAN 70.3 Santa Cruz",
+    "Kenny Nguyen @ 2026 Rock 'n' Roll San Jose Half Marathon",
+    "Masanori Sakurai @ 2026 IRONMAN Japan South Hokkaido",
+    "Masanori Sakurai @ 2026 IRONMAN 70.3 Phu Quoc"
+  ]
+}
