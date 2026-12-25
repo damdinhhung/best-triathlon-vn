@@ -42,4 +42,6 @@ Người ngoài chỉ đọc được 3 bảng chính (RLS). Khóa trong `.env.l
 3. Đẩy nhánh và mở pull request, mô tả thay đổi kèm ảnh chụp nếu sửa giao diện.
 4. Hưng duyệt và gộp vào `main`. Vercel tự đưa bản mới lên site sau vài phút.
 
+Email trong git (`git config user.email`) phải khớp với một tài khoản GitHub, nếu không Vercel sẽ chặn bản deploy (`Blocked`).
+
 Trên máy, trang `/races` mở rất chậm vì đếm kết quả riêng cho từng giải. Trên site thật mất vài giây.
