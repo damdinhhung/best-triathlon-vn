@@ -6,7 +6,7 @@ Code và dữ liệu thuộc sở hữu của Hưng. Repo riêng tư, chỉ dùn
 
 ## Cài đặt lần đầu
 
-Cần Node.js 22 và khóa Supabase do Hưng cấp riêng.
+Cần Node.js 22 và khóa Supabase do Hưng gửi.
 
 ```bash
 git clone https://github.com/damdinhhung/best-triathlon-vn.git
