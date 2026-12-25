@@ -9,8 +9,8 @@ Code và dữ liệu thuộc sở hữu của Hưng. Repo riêng tư, chỉ dùn
 Cần Node.js 22 và khóa Supabase do Hưng cấp riêng.
 
 ```bash
-git clone https://github.com/damdinhhung/web-app.git
-cd web-app
+git clone https://github.com/damdinhhung/best-triathlon-vn.git
+cd best-triathlon-vn
 npm install
 cp .env.example .env.local   # rồi điền SUPABASE_SERVICE_ROLE_KEY
 npm run backup               # thử kết nối: chỉ đọc DB, in ra số dòng từng bảng
