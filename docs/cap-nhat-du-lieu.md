@@ -39,26 +39,7 @@ Dấu hiệu: `API returned HTML (rate limited?). Status: 403`.
 
 1. Dừng lại, không chạy lặp. Mỗi lần quét gửi khoảng 1000 yêu cầu.
 2. Thử lại sau vài tiếng hoặc hôm sau.
-3. Nếu vẫn bị chặn, nhập từng giải từ dữ liệu người phụ trách tự mở và lưu bằng trình duyệt của mình.
-4. Về lâu dài nên liên hệ Ironman xin quyền dùng dữ liệu.
-
-### Nhập một giải từ dữ liệu lưu bằng trình duyệt
-
-Chưa có script sẵn cho việc này. Các địa chỉ cần mở:
-
-| Cần | Địa chỉ |
-|---|---|
-| Bảng xếp hạng VN (tên và mã VĐV) | `https://labs-v2.competitor.com/api/ranks?seasonsname=2026%20Overall&country=Vietnam&agegroup=All&page=0&pageSize=1000` |
-| Kết quả cả năm của một VĐV (có mã giải và ngày thi) | `https://labs-v2.competitor.com/api/seasonpoints?season=2026%20Overall&contact=MÃ_VĐV` |
-| Kết quả toàn giải | `https://labs-v2.competitor.com/api/results?wtc_eventid=MÃ_GIẢI` |
-
-Mở kết quả của một VĐV biết chắc đã thi để lấy mã giải và ngày thi, rồi lưu file kết quả toàn giải. Từ file đó:
-
-- Lọc `countryiso2 === 'VN'`.
-- Chuyển từng dòng bằng `buildResultRow()` trong `src/workers/lib/ironman-sync.js`.
-- Tạo `sync-delta-plan.json` cùng cấu trúc với hàm `augmentWithRaceResults()` trong `sync-delta.js`, rồi theo quy trình từ bước 2.
-
-Lưu ý về API: bảng xếp hạng đánh số trang từ 0; kết quả toàn giải không có ngày thi; không có địa chỉ nào liệt kê tất cả các giải.
+3. Nếu vẫn bị chặn, đọc [cách lấy dữ liệu Ironman](cach-lay-du-lieu-ironman.md) rồi đề xuất cách làm khác cho người phụ trách chọn.
 
 ## Sửa một thông tin lẻ
 

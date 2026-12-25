@@ -18,6 +18,7 @@ Giao tiếp bằng tiếng Việt, tránh thuật ngữ kỹ thuật khi không 
 | Việc | Tài liệu |
 |---|---|
 | Cập nhật giải, kết quả, VĐV | [docs/cap-nhat-du-lieu.md](docs/cap-nhat-du-lieu.md) |
+| Lấy dữ liệu từ Ironman: cách cũ, tình trạng bị chặn, hướng đề xuất | [docs/cach-lay-du-lieu-ironman.md](docs/cach-lay-du-lieu-ironman.md) |
 | Sửa code, cấu trúc dự án, bảng dữ liệu, deploy | [docs/kien-truc.md](docs/kien-truc.md) |
 | Site lỗi, quét lỗi, dữ liệu sai | [docs/su-co.md](docs/su-co.md) |
 

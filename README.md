@@ -33,5 +33,6 @@ Site chạy trên máy cũng dùng DB thật.
 
 - [AGENTS.md](AGENTS.md): quy tắc cho AI agent, đọc đầu tiên
 - [docs/cap-nhat-du-lieu.md](docs/cap-nhat-du-lieu.md): cập nhật giải, kết quả, VĐV
+- [docs/cach-lay-du-lieu-ironman.md](docs/cach-lay-du-lieu-ironman.md): nguồn dữ liệu Ironman và các cách đã thử
 - [docs/kien-truc.md](docs/kien-truc.md): cấu trúc code, bảng dữ liệu, deploy
 - [docs/su-co.md](docs/su-co.md): xử lý sự cố
