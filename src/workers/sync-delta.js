@@ -232,6 +232,13 @@ async function apply() {
   const plan = JSON.parse(fs.readFileSync(PLAN_FILE, 'utf8'));
   log('========================================');
   log(`Delta sync APPLY for ${plan.year}: ${plan.newResults.length} results from plan scanned at ${plan.scannedAt}`);
+  // Alternative-source races have no official event ID. Stop before any mutation
+  // for that year, rather than create a second race under its official ID.
+  const allRaces = await fetchAll(() => supabase.from('races').select('*').order('id'));
+  const affected = new Set(plan.newResults.map(e => Number(e.race.event_date?.slice(0, 4) || plan.year)));
+  if (allRaces.some(r => r.external_race_key && affected.has(Number(r.race_year)))) {
+    throw new Error('Có giải đa nguồn trong năm cần nhập. Hưng cần đối chiếu mã IRONMAN trước khi chạy sync:apply.');
+  }
   const before = await getCounts();
 
   const athleteIds = new Map();
@@ -280,11 +287,11 @@ async function apply() {
       raceIds.set(race.ironman_event_id, raceId);
     }
 
-    // Thành tích — xóa bản ghi cũ không có source_rank_id (dữ liệu import từ file JSON cũ) như lib vẫn làm
-    await supabase.from('results').delete()
-      .eq('athlete_id', athleteId)
-      .eq('race_id', raceId)
-      .is('source_rank_id', null);
+    // Không xóa kết quả thiếu mã chính thức, đặc biệt kết quả từ nguồn ngoài.
+    const { data: legacy, error: legacyError } = await supabase.from('results').select('id')
+      .eq('athlete_id', athleteId).eq('race_id', raceId).is('source_rank_id', null).limit(1);
+    if (legacyError) throw new Error(legacyError.message);
+    if (legacy.length) { log(`  SKIP: kết quả thiếu mã chính thức cần đối chiếu @ ${race.race_name}`); failedRows++; continue; }
     const { error } = await supabase.from('results').upsert({ ...row, athlete_id: athleteId, race_id: raceId }, { onConflict: 'source_rank_id' });
     if (error) { log(`  ERROR result ${athlete.full_name} @ ${race.race_name}: ${error.message}`); failedRows++; continue; }
     inserted++;

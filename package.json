@@ -10,7 +10,10 @@
     "backup": "node src/workers/backup-db.js",
     "sync:scan": "node src/workers/sync-delta.js",
     "sync:apply": "node src/workers/backup-db.js && node src/workers/sync-delta.js --apply",
-    "purge": "curl -fsS https://besttriathlon.vn/api/revalidate"
+    "purge": "curl -fsS https://besttriathlon.vn/api/revalidate",
+    "sync:review": "node src/workers/multisource/multisource-review.mjs",
+    "sync:review:test": "node --test src/workers/multisource/test/*.test.mjs",
+    "sync:prepare": "node src/workers/multisource/prepare-import.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.105.3",

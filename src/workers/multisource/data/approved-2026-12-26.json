@@ -1,0 +1,101 @@
+[
+  {
+    "source": "public-review",
+    "race_key": "western-australia",
+    "contact_id": "E5EFABB8-10E6-4530-A223-38D6AD6B6746",
+    "athlete_id": "1ea149b0-f57c-4a8f-8a6d-435bd345cf22",
+    "name": "Nguyen Phuong Dao",
+    "race": "2026 IRONMAN Western Australia",
+    "status": "FINISHER",
+    "finish": "10:20:21",
+    "fingerprint": "83fe8cef04d51023571d8df9a77bfa19307748a81749126b384db8199aa8b4fc"
+  },
+  {
+    "source": "public-review",
+    "race_key": "western-australia",
+    "contact_id": "8074A865-6949-45E3-8001-F8112582B798",
+    "athlete_id": "a61a24c4-e072-44d8-88c1-47df32744a72",
+    "name": "Ngoc Dau Huy",
+    "race": "2026 IRONMAN Western Australia",
+    "status": "FINISHER",
+    "finish": "10:57:01",
+    "fingerprint": "015a8081e5cbc3a0e68f464a03ddc398786310526606cf25f5d02135c47d5b4b"
+  },
+  {
+    "source": "public-review",
+    "race_key": "western-australia",
+    "contact_id": "51B7217A-6035-4858-BD8F-2A6DCFC7A752",
+    "athlete_id": "94024a38-8841-4b66-83fc-7907d17ae5dc",
+    "name": "Thinh Nguyen",
+    "race": "2026 IRONMAN Western Australia",
+    "status": "FINISHER",
+    "finish": "11:10:52",
+    "fingerprint": "dc43b497ee4c98e3bfe188072cc7fa50aa94a6bdb6af702e71ffaba76ea648fc"
+  },
+  {
+    "source": "public-review",
+    "race_key": "western-australia",
+    "contact_id": "0DDDA730-07C3-46AD-ACBE-0C50CCEA6671",
+    "athlete_id": "fb3867ab-2c5c-4799-aa6c-0c0fc2f5eb82",
+    "name": "Nguyen Quach",
+    "race": "2026 IRONMAN Western Australia",
+    "status": "FINISHER",
+    "finish": "11:29:28",
+    "fingerprint": "2de9f95326f1c00b0733bc5f87119df80769220a0f24e68bad4c0ffaa97ca771"
+  },
+  {
+    "source": "public-review",
+    "race_key": "western-australia",
+    "contact_id": "DD504C1D-D897-EF11-8A6A-6045BD048089",
+    "athlete_id": "6f5e2222-4707-44f0-a349-daaf98cadcce",
+    "name": "Bui Binh",
+    "race": "2026 IRONMAN Western Australia",
+    "status": "FINISHER",
+    "finish": "12:01:46",
+    "fingerprint": "d9aa9229bbafd46a44bccee25131e08047ce2508d30b9158607ada24232d7536"
+  },
+  {
+    "source": "public-review",
+    "race_key": "western-australia",
+    "contact_id": "94733416-BB42-4105-8253-E5ED8EACE320",
+    "athlete_id": "ad393069-82ca-45d8-8239-5c42da6d4c37",
+    "name": "Anh Van",
+    "race": "2026 IRONMAN Western Australia",
+    "status": "FINISHER",
+    "finish": "12:43:09",
+    "fingerprint": "c5fc3e2fad67ad794d264e990582cf2bc104fe555c5462c4c76989c1e1b7fcc9"
+  },
+  {
+    "source": "public-review",
+    "race_key": "western-australia",
+    "contact_id": "E63069E4-39E9-4063-9360-529D543D826E",
+    "athlete_id": "28f1e975-5667-4a67-bb7b-0771405c30b7",
+    "name": "Minh Truong Tran",
+    "race": "2026 IRONMAN Western Australia",
+    "status": "FINISHER",
+    "finish": "14:31:30",
+    "fingerprint": "224f45f68b3a7e66b1c5e00975f450a45e1b5e772e2e84b9e4c5de960fbe41df"
+  },
+  {
+    "source": "public-review",
+    "race_key": "western-australia",
+    "contact_id": "803D4C3F-4647-4143-87E1-1411495D56EA",
+    "athlete_id": "9113966f-2304-4f73-85e6-c649b5318808",
+    "name": "Duc Le Anh",
+    "race": "2026 IRONMAN Western Australia",
+    "status": "FINISHER",
+    "finish": "15:23:22",
+    "fingerprint": "84ec87d08c8fff63159194d94f1c8086979eca7a7fd6c923ec3f3cf5cc0b17e4"
+  },
+  {
+    "source": "public-review",
+    "race_key": "bahrain",
+    "contact_id": "D3EC5E92-6B3C-402B-BCC9-58112332E239",
+    "athlete_id": "6ce02337-571f-4017-8db2-deb7847b4c86",
+    "name": "Thinh Phan Quang",
+    "race": "2026 IRONMAN 70.3 Bahrain",
+    "status": "DNF",
+    "finish": null,
+    "fingerprint": "a72f81eb0adb776d8e992ff78b46fd509f9a767118456ef789f5d98e95c34bdb"
+  }
+]
