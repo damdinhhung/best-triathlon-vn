@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "source": "public-review",
+  "race": {
+    "event_date": "2026-11-21",
+    "race_name": "2026 IRONMAN Malaysia",
+    "distance_type": "140.6",
+    "ironman_event_id": "d5c48d6f-9ad3-468b-8f6e-71653184fbac"
+  },
+  "expected": {
+    "total": 7,
+    "FINISHER": 4,
+    "DNF": 3
+  },
+  "observed": [
+    {
+      "full_name": "Nghia Nguyen",
+      "age_group": "M45-49",
+      "status": "FINISHER",
+      "finish": "12:25:24"
+    },
+    {
+      "full_name": "Eric Hùng Nguyen",
+      "age_group": "M45-49",
+      "status": "FINISHER",
+      "finish": "12:44:02"
+    },
+    {
+      "full_name": "Nha Lu Thanh",
+      "age_group": "M45-49",
+      "status": "FINISHER",
+      "finish": "13:32:42"
+    },
+    {
+      "full_name": "Duc Dinh Van",
+      "age_group": "M35-39",
+      "status": "FINISHER",
+      "finish": "15:17:55"
+    },
+    {
+      "full_name": "Giang Le",
+      "age_group": "M40-44",
+      "status": "DNF",
+      "finish": null
+    },
+    {
+      "full_name": "Hung Thai",
+      "age_group": "M45-49",
+      "status": "DNF",
+      "finish": null
+    },
+    {
+      "full_name": "Minh Hải Bùi",
+      "age_group": "M40-44",
+      "status": "DNF",
+      "finish": null
+    }
+  ],
+  "sources": [
+    "https://unpace.cc/en/race/ironman-malaysia/2026",
+    "https://besttriathlon.vn/race/7a8e8f0a-9526-4277-8ae0-54b742f3c8df"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "feeds": [
+    {
+      "enabled": false,
+      "provider": "Authorized partner (example only)",
+      "approvedHost": "results.example.org",
+      "url": "https://results.example.org/triathlon.json",
+      "authorizationNote": "Placeholder; replace only after verifying rights and supported endpoint"
+    }
+  ]
+}
