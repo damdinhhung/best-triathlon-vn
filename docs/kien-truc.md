@@ -20,8 +20,8 @@ Next.js 16 (App Router) chạy trên Vercel, dữ liệu trong Supabase (Postgre
 ## Bảng dữ liệu
 
 - **`athletes`**: `full_name`, `gender` (M/F), `country_code`, `ironman_contact_id` (duy nhất, chữ hoa).
-- **`races`**: `race_name`, `race_year`, `event_date`, `location` ("Thành phố, Quốc gia"), `distance_type` (`140.6`, `70.3`, `other`), `ironman_event_id` (duy nhất).
-- **`results`**: nối `athlete_id` với `race_id`; có thời gian, thứ hạng, `status` (`FINISHER`, `DNF`, `DNS`, `DQ`), `bib`, `source_rank_id` (duy nhất, dùng để chống trùng).
+- **`races`**: `race_name`, `race_year`, `event_date`, `location` ("Thành phố, Quốc gia"), `distance_type` (`140.6`, `70.3`, `other`), `ironman_event_id` (duy nhất). Giải nhập từ nguồn khác có `external_race_key`, `external_source_url` và để trống `ironman_event_id`.
+- **`results`**: nối `athlete_id` với `race_id`; có thời gian, thứ hạng, `status` (`FINISHER`, `DNF`, `DNS`, `DQ`), `bib`, `source_rank_id` (duy nhất, dùng để chống trùng). Kết quả nhập từ nguồn khác dùng `external_result_key`, `external_source_url`.
 - **`best_results_view`**: view tính thành tích tốt nhất của mỗi VĐV theo cự ly. **Bảng xếp hạng đọc từ đây nên tự cập nhật khi có kết quả mới.**
 - `wp_*` và `ironman_danang_2026`: dữ liệu cũ, site không dùng.
 

@@ -13,7 +13,9 @@
     "purge": "curl -fsS https://besttriathlon.vn/api/revalidate",
     "sync:review": "node src/workers/multisource/multisource-review.mjs",
     "sync:review:test": "node --test src/workers/multisource/test/*.test.mjs",
-    "sync:prepare": "node src/workers/multisource/prepare-import.mjs"
+    "sync:prepare": "node src/workers/multisource/prepare-import.mjs",
+    "sync:import": "node src/workers/multisource/import-approved.mjs",
+    "sync:import:apply": "node src/workers/backup-db.js && node src/workers/multisource/import-approved.mjs --apply"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.105.3",

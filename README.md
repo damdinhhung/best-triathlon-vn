@@ -26,6 +26,9 @@ Site chạy trên máy cũng dùng DB thật.
 | `npm run backup` | Sao lưu DB vào thư mục `backups/` |
 | `npm run sync:scan` | Quét kết quả mới từ Ironman, chỉ tạo bản xem trước (khoảng 1 tiếng) |
 | `npm run sync:review` | Đối chiếu dữ liệu đa nguồn với bản backup trên máy (không ghi DB) |
+| `npm run sync:prepare` | Tạo kế hoạch nhập từ danh sách đa nguồn đã duyệt (không ghi DB) |
+| `npm run sync:import` | So kế hoạch đó với DB thật và in danh sách (không ghi DB) |
+| `npm run sync:import:apply` | Sao lưu rồi ghi kế hoạch đó vào DB |
 | `npm run sync:apply` | Sao lưu rồi ghi bản xem trước đã duyệt vào DB |
 | `npm run purge` | Xóa cache để site hiện dữ liệu mới |
 | `npm run build` | Kiểm tra code trước khi gửi pull request |

@@ -1,6 +1,25 @@
-# Cập nhật đa nguồn — chế độ đối chiếu, chưa ghi DB
+# Cập nhật đa nguồn
 
 Công cụ mới ưu tiên các kết quả quan sát công khai từ UNPACE, xem thêm [báo cáo rà soát 22/11–26/12/2026](ra-soat-ironman-2026-12.md). Bản đầu chưa có feed UNPACE được xác minh có thể sử dụng tự động. Không gọi lại API Ironman bị 403 và không vượt lớp chặn.
+
+## Quy trình hiện hành (từ 28/12/2026)
+
+Coach Nghĩa duyệt danh sách, agent tự ghi bằng khóa trong `.env.local`. Không cần Hưng chạy SQL. PR #1 đã gộp và DB đã có đủ 4 cột nguồn (`external_*`).
+
+1. `npm run backup`
+2. `npm run sync:prepare`, tạo `plan.json` từ danh sách đã duyệt. Đợt mới thì thêm `--input` và `--approvals`, xem [Các đợt tiếp theo](#các-đợt-tiếp-theo).
+3. `npm run sync:import`, so kế hoạch với DB thật và in danh sách, **chưa ghi gì**.
+4. Cho coach Nghĩa xem danh sách và chờ đồng ý.
+5. `npm run sync:import:apply`, tự sao lưu rồi ghi. Chỉ thêm dòng mới, không sửa hay xóa dòng cũ. Có mục không khớp thì dừng trước khi ghi. Chạy lại không bị trùng.
+6. `npm run purge`, rồi kiểm tra trang giải và hồ sơ VĐV trên site.
+
+Lệnh nhập dùng `plan.json` mới nhất trong `backups/`. Muốn chọn file khác: `npm run sync:import -- --plan đường_dẫn`.
+
+**Đang chờ ghi:** 9 kết quả đã duyệt ngày 26/12/2026. Trước khi ghi, xác minh lại hồ sơ của Anh Van, Minh Truong Tran và Thinh Phan Quang, vì báo cáo ghi ba người này chưa xác minh được hồ sơ công khai.
+
+**VĐV chưa có hồ sơ:** quy trình này không tự tạo. Trình coach Nghĩa duyệt, sao lưu, thêm một dòng vào `athletes` (xem quy tắc ở [cập nhật dữ liệu](cap-nhat-du-lieu.md)), rồi làm lại từ bước 1.
+
+Các phần dưới là ghi chép lúc xây dựng. Chỗ nào nói phải chờ Hưng chạy SQL thì theo quy trình ở trên.
 
 ## Chạy đối chiếu
 
@@ -29,7 +48,7 @@ Công cụ đọc bản backup mới nhất trên máy, đối chiếu 13 kết 
 
 Bộ test dùng dữ liệu giả lập, không liên hệ Supabase hoặc nguồn kết quả. Khi đưa lên GitHub, tạo nhánh riêng, chạy test và npm run build trên repo đầy đủ, gửi pull request cho Hưng duyệt.
 
-## Bản 2 — quy trình nhập có kiểm soát (đề xuất chờ Hưng duyệt)
+## Bản 2 — quy trình nhập có kiểm soát (Hưng đã duyệt 28/12/2026)
 
 Coach Nghĩa đã duyệt 9 kết quả ngày 26/12/2026. Tám FINISHER Western Australia 140.6 và một DNF Bahrain 70.3; 0 VĐV mới. Bốn mục còn lại chưa duyệt: Nam Nguyen, Minh Khang Le, Tien Dinh, Ryan Tran. Danh sách trong `data/approved-2026-12-26.json` khóa tên, giải, mã VĐV, kết quả và dấu kiểm toàn bộ dữ liệu nguồn. Công cụ phải khớp lại lịch sử thi đấu trong backup thực tế; sai một mục thì dừng toàn bộ.
 
@@ -49,4 +68,4 @@ Tệp `plan.json` và `import-reviewed.sql` nằm bên trong thư mục backup (
 1. Thu thập/chuẩn hóa dữ liệu từ các nguồn có thể đọc hợp lệ theo manifest version 1. Chỉ bật feed JSON khi đã xác minh quyền truy cập và định dạng; UNPACE, SportStats, SportSplits chưa có feed tự động được xác minh, vẫn là nguồn đối chiếu công khai. Không gọi API ẩn hoặc vượt 403.
 2. Chạy `npm run sync:prepare -- --input /duong/dan/manifest-moi.json` (lặp `--input` để đối chiếu nhiều nguồn). Xem `review.json` và `approval-candidates.json`. Chỉ giữ các mục đã đối chiếu và người vận hành thực sự duyệt trong bản sao riêng của file candidates; không tự động duyệt tất cả.
 3. Chạy lại với các file input y như cũ và `--approvals /duong/dan/da-duyet.json`. Những người chưa có hồ sơ, nguồn mâu thuẫn hay giải có dấu hiệu trùng cần xử lý thủ công. Không tự tạo VĐV.
-4. Lặp quy trình sao lưu, duyệt và nhập transaction như trên. Không đặt lịch tự ghi DB.
+4. Tiếp tục từ bước 3 của [quy trình hiện hành](#quy-trình-hiện-hành-từ-28122026). Không đặt lịch tự ghi DB.

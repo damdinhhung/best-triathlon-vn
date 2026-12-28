@@ -7,7 +7,7 @@
 1. **Quét**: `npm run sync:scan`. Mất khoảng 1 tiếng, không ghi DB. Kết quả nằm trong `sync-delta-plan.json`.
 2. **Trình duyệt danh sách**: gom theo giải, ghi rõ VĐV, nhóm tuổi, thời gian hoặc DNF/DNS, VĐV mới, và các mục bị loại (`excluded`).
 3. **Sửa bản xem trước nếu cần**: xóa mục sai khỏi `newResults`, dò theo `row.source_rank_id`.
-4. **Ghi**, sau khi người phụ trách đồng ý: `npm run sync:apply`. Lệnh này tự sao lưu trước.
+4. **Ghi**, sau khi coach Nghĩa đồng ý: `npm run sync:apply`. Lệnh này tự sao lưu trước.
 5. **Xóa cache**: `npm run purge`.
 6. **Kiểm tra** trang giải mới và một hồ sơ VĐV trên site.
 
@@ -39,7 +39,7 @@ Dấu hiệu: `API returned HTML (rate limited?). Status: 403`.
 
 1. Dừng lại, không chạy lặp. Mỗi lần quét gửi khoảng 1000 yêu cầu.
 2. Thử lại sau vài tiếng hoặc hôm sau.
-3. Nếu vẫn bị chặn, đọc [cách lấy dữ liệu Ironman](cach-lay-du-lieu-ironman.md) rồi đề xuất cách làm khác cho người phụ trách chọn.
+3. Nếu vẫn bị chặn, dùng [quy trình nhập đa nguồn](cap-nhat-da-nguon.md). Muốn tìm cách khác thì đọc [cách lấy dữ liệu Ironman](cach-lay-du-lieu-ironman.md) rồi đề xuất cách làm khác cho người phụ trách chọn.
 
 ## Sửa một thông tin lẻ
 
