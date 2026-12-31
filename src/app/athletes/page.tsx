@@ -12,7 +12,8 @@ async function getAthletes(page: number, q?: string) {
   let query = supabase
     .from('athletes')
     .select('*', { count: 'exact' })
-    .eq('country_code', 'VN');
+    .eq('country_code', 'VN')
+    .is('profile_merged_with', null);
   
   if (q) {
     query = query.ilike('full_name', `%${q}%`);

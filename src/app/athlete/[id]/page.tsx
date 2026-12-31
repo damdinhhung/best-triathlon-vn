@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { ChevronLeft, User, Calendar, Award } from 'lucide-react';
@@ -9,6 +10,9 @@ async function getAthleteProfile(athleteId: string) {
   const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
   const { data: athlete } = await supabase.from('athletes').select('*').eq('id', athleteId).single();
   if (!athlete) return { athlete: null, results: [] };
+  if (athlete.profile_merged_with && athlete.profile_merged_with !== athleteId) {
+    permanentRedirect('/athlete/' + athlete.profile_merged_with);
+  }
   const { data: results } = await supabase
     .from('results').select('*, races(race_name, race_year, distance_type, event_date)')
     .eq('athlete_id', athleteId);
