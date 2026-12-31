@@ -243,6 +243,14 @@ async function apply() {
   if (allRaces.some(r => r.external_race_key && affected.has(Number(r.race_year)))) {
     throw new Error('Có giải đa nguồn trong năm cần nhập. Hưng cần đối chiếu mã IRONMAN trước khi chạy sync:apply.');
   }
+  // A scan made before a profile merge can still point at an alias.
+  const { athleteByContact } = await loadDb();
+  for (const { athlete } of plan.newResults) {
+    const current = athleteByContact.get(athlete.contact_id.toLowerCase());
+    if (current && athlete.athlete_id !== current.id) {
+      throw new Error('Hồ sơ đã thay đổi. Hãy quét và duyệt lại trước khi ghi.');
+    }
+  }
   const before = await getCounts();
 
   const athleteIds = new Map();

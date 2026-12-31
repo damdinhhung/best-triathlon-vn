@@ -1,20 +1,31 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { getSiteData } from "./data";
 
-// The review dataset includes unpublished records. Keep it outside public/.
 export async function GET() {
-  const directory = process.env.V172_PREVIEW_DIR;
-  if (!directory || process.env.VERCEL || process.env.NODE_ENV !== "development") {
-    return new Response(null, { status: 404 });
-  }
-
-  const html = await readFile(join(directory, "final.html"), "utf8");
-  const qr = await readFile(join(directory, "v15-work/v152/mobile-site/worker/assets/donate-vietqr.webp"));
-  return new Response(html.replaceAll('"donate-vietqr.webp"', `"data:image/webp;base64,${qr.toString("base64")}"`), {
+  const [template, json] = await Promise.all([
+    readFile(join(process.cwd(), "src/app/v17-2/site.html"), "utf8"),
+    getSiteData(),
+  ]);
+  const html = template.replace("__EMAIL_MODE__", process.env.V172_INBOX === "1" ? "inbox" : "manual")
+    .replace("__PUBLIC_RESULTS__", () => json);
+  // Stream the long race history and certificate assets in bounded chunks.
+  const bytes = new TextEncoder().encode(html);
+  let offset = 0;
+  const body = new ReadableStream({
+    pull(controller) {
+      const end = Math.min(offset + 65536, bytes.length);
+      controller.enqueue(bytes.subarray(offset, end));
+      offset = end;
+      if (offset === bytes.length) controller.close();
+    },
+  });
+  return new Response(body, {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
-      "Cache-Control": "private, no-store",
-      "X-Robots-Tag": "noindex",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "same-origin",
     },
   });
 }
