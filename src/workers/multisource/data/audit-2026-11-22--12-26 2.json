@@ -1,0 +1,584 @@
+{
+  "version": 1,
+  "source": "public-review",
+  "mode": "review-only",
+  "date_range": [
+    "2026-11-22",
+    "2026-12-26"
+  ],
+  "calendar_sources": [
+    "https://www.ironman.com/races/im-world-championship-kona/qualifying-events-2027",
+    "https://www.ironman.com/races/im703-world-championship-2027/qualifying-events-2027"
+  ],
+  "races": [
+    {
+      "key": "cozumel",
+      "event_date": "2026-11-22",
+      "race_name": "2026 IRONMAN Cozumel",
+      "distance_type": "140.6",
+      "ironman_event_id": null,
+      "coverage": "public_table_checked_not_exhaustive",
+      "observed_vnm": 1,
+      "sources": [
+        "https://unpace.cc/en/race/ironman-cozumel/2026"
+      ],
+      "notes": "Có bản ghi VNM; cần xác minh trạng thái cuối cùng và ID kết quả."
+    },
+    {
+      "key": "mossel-bay",
+      "event_date": "2026-11-22",
+      "race_name": "2026 IRONMAN 70.3 Mossel Bay",
+      "distance_type": "70.3",
+      "ironman_event_id": null,
+      "coverage": "public_table_checked_not_exhaustive",
+      "observed_vnm": 0,
+      "sources": [
+        "https://unpace.cc/en/race/ironman-70-3-mossel-bay/2026"
+      ],
+      "notes": "Không tìm thấy VNM trong bảng công khai; không phải bằng chứng không có VĐV VN."
+    },
+    {
+      "key": "valdivia-full",
+      "event_date": "2026-11-29",
+      "race_name": "2026 IRONMAN Valdivia",
+      "distance_type": "140.6",
+      "ironman_event_id": null,
+      "coverage": "public_table_checked_not_exhaustive",
+      "observed_vnm": 0,
+      "sources": [
+        "https://unpace.cc/race/ironman-valdivia/2026"
+      ],
+      "notes": "Không tìm thấy VNM trong bảng công khai; không phải bằng chứng không có VĐV VN."
+    },
+    {
+      "key": "valdivia-70.3",
+      "event_date": "2026-11-29",
+      "race_name": "2026 IRONMAN 70.3 Valdivia",
+      "distance_type": "70.3",
+      "ironman_event_id": null,
+      "coverage": "public_table_checked_not_exhaustive",
+      "observed_vnm": 0,
+      "sources": [
+        "https://unpace.cc/en/race/ironman-70-3-valdivia/2026"
+      ],
+      "notes": "Không tìm thấy VNM trong bảng công khai; không phải bằng chứng không có VĐV VN."
+    },
+    {
+      "key": "cartagena",
+      "event_date": "2026-11-29",
+      "race_name": "2026 IRONMAN 70.3 Cartagena",
+      "distance_type": "70.3",
+      "ironman_event_id": null,
+      "coverage": "public_table_checked_not_exhaustive",
+      "observed_vnm": 0,
+      "sources": [
+        "https://unpace.cc/en/race/ironman-70-3-cartagena/2026"
+      ],
+      "notes": "Không tìm thấy VNM trong bảng công khai; không phải bằng chứng không có VĐV VN."
+    },
+    {
+      "key": "aracaju",
+      "event_date": "2026-11-29",
+      "race_name": "2026 IRONMAN 70.3 Aracaju-Sergipe",
+      "distance_type": "70.3",
+      "ironman_event_id": null,
+      "coverage": "public_table_checked_not_exhaustive",
+      "observed_vnm": 0,
+      "sources": [
+        "https://unpace.cc/en/race/ironman-70-3-aracaju-sergipe/2026"
+      ],
+      "notes": "Không tìm thấy VNM trong bảng công khai; không phải bằng chứng không có VĐV VN."
+    },
+    {
+      "key": "oman",
+      "event_date": "2026-12-05",
+      "race_name": "2026 IRONMAN Oman",
+      "distance_type": "140.6",
+      "ironman_event_id": null,
+      "coverage": "nationality_unresolved",
+      "observed_vnm": null,
+      "sources": [
+        "https://sportstats.one/event/ironman-oman/leaderboard/147341",
+        "https://www.ironsplits.com/events/race/IRM-OMAN-2026",
+        "https://www.metrica.fit/ironmanwc/2026-ironman-oman"
+      ],
+      "notes": "Có bảng kết quả nhưng chưa xác nhận đầy đủ quốc tịch."
+    },
+    {
+      "key": "western-australia",
+      "event_date": "2026-12-06",
+      "race_name": "2026 IRONMAN Western Australia",
+      "distance_type": "140.6",
+      "ironman_event_id": null,
+      "coverage": "public_table_checked_not_exhaustive",
+      "observed_vnm": 8,
+      "sources": [
+        "https://unpace.cc/en/race/ironman-western-australia/2026"
+      ],
+      "notes": "Có bản ghi VNM; cần xác minh trạng thái cuối cùng và ID kết quả."
+    },
+    {
+      "key": "western-australia-70.3",
+      "event_date": "2026-12-06",
+      "race_name": "2026 IRONMAN 70.3 Western Australia",
+      "distance_type": "70.3",
+      "ironman_event_id": null,
+      "coverage": "nationality_unresolved",
+      "observed_vnm": null,
+      "sources": [
+        "https://www.sportsplits.com/races/ironman-western-australia-2026/events/2/",
+        "https://www.tritimes.org/race/im703-western-australia-2026",
+        "https://www.metrica.fit/ironmanwc/2026-ironman-703-western-australia"
+      ],
+      "notes": "Có bảng kết quả nhưng chưa xác nhận đầy đủ quốc tịch."
+    },
+    {
+      "key": "veracruz",
+      "event_date": "2026-12-06",
+      "race_name": "2026 IRONMAN 70.3 Veracruz",
+      "distance_type": "70.3",
+      "ironman_event_id": null,
+      "coverage": "public_table_checked_not_exhaustive",
+      "observed_vnm": 0,
+      "sources": [
+        "https://unpace.cc/race/ironman-70-3-veracruz/2026"
+      ],
+      "notes": "Không tìm thấy VNM trong bảng công khai; không phải bằng chứng không có VĐV VN."
+    },
+    {
+      "key": "la-quinta",
+      "event_date": "2026-12-06",
+      "race_name": "2026 IRONMAN 70.3 La Quinta",
+      "distance_type": "70.3",
+      "ironman_event_id": null,
+      "coverage": "public_table_checked_not_exhaustive",
+      "observed_vnm": 2,
+      "sources": [
+        "https://unpace.cc/race/ironman-70-3-la-quinta/2026"
+      ],
+      "notes": "Có bản ghi VNM; cần xác minh trạng thái cuối cùng và ID kết quả."
+    },
+    {
+      "key": "bahrain",
+      "event_date": "2026-12-11",
+      "race_name": "2026 IRONMAN 70.3 Bahrain",
+      "distance_type": "70.3",
+      "ironman_event_id": null,
+      "coverage": "public_table_checked_not_exhaustive",
+      "observed_vnm": 1,
+      "sources": [
+        "https://unpace.cc/en/race/ironman-70-3-bahrain/2026"
+      ],
+      "notes": "Có bản ghi VNM; cần xác minh trạng thái cuối cùng và ID kết quả."
+    },
+    {
+      "key": "florida",
+      "event_date": "2026-12-13",
+      "race_name": "2026 IRONMAN 70.3 Florida",
+      "distance_type": "70.3",
+      "ironman_event_id": null,
+      "coverage": "public_table_checked_not_exhaustive",
+      "observed_vnm": 1,
+      "sources": [
+        "https://unpace.cc/race/ironman-70-3-florida/2026"
+      ],
+      "notes": "Có bản ghi VNM; cần xác minh trạng thái cuối cùng và ID kết quả."
+    }
+  ],
+  "records": [
+    {
+      "race_key": "cozumel",
+      "full_name": "Nam Nguyen",
+      "country_code": "VNM",
+      "age_group": "M40-44",
+      "gender": "M",
+      "status": "FINISHER",
+      "swim": "1:13:25",
+      "bike": "6:30:36",
+      "run": "5:40:01",
+      "finish": "13:44:19",
+      "t1": null,
+      "t2": null,
+      "bib": null,
+      "source_rank_id": null,
+      "ironman_event_id": null,
+      "ironman_contact_id": null,
+      "contact_candidate": null,
+      "contact_profile": null,
+      "contact_verified_public": false,
+      "history": [],
+      "sources": [
+        "https://unpace.cc/en/race/ironman-cozumel/2026"
+      ],
+      "notes": ""
+    },
+    {
+      "race_key": "western-australia",
+      "full_name": "Nguyen Phuong Dao",
+      "country_code": "VNM",
+      "age_group": "M40-44",
+      "gender": "M",
+      "status": "FINISHER",
+      "swim": "1:14:43",
+      "bike": "5:14:02",
+      "run": "3:41:11",
+      "finish": "10:20:21",
+      "t1": null,
+      "t2": null,
+      "bib": "149",
+      "source_rank_id": null,
+      "ironman_event_id": null,
+      "ironman_contact_id": null,
+      "contact_candidate": "E5EFABB8-10E6-4530-A223-38D6AD6B6746",
+      "contact_profile": "https://unpace.cc/en/athlete/e5efabb8-10e6-4530-a223-38d6ad6b6746/nguyen-phuong-dao",
+      "contact_verified_public": true,
+      "history": [
+        {
+          "race_name": "2026 IRONMAN 70.3 Phu Quoc",
+          "finish": "5:00:13"
+        },
+        {
+          "race_name": "2025 IRONMAN 70.3 Phu Quoc",
+          "finish": "4:59:19"
+        }
+      ],
+      "sources": [
+        "https://unpace.cc/en/race/ironman-western-australia/2026",
+        "https://besttriathlon.vn/athlete/1ea149b0-f57c-4a8f-8a6d-435bd345cf22",
+        "https://www.sportsplits.com/races/ironman-western-australia-2026",
+        "https://unpace.cc/en/athlete/e5efabb8-10e6-4530-a223-38d6ad6b6746/nguyen-phuong-dao"
+      ],
+      "notes": "SportSplits tổng thời gian khớp; thứ hạng khác UNPACE, chưa dùng."
+    },
+    {
+      "race_key": "western-australia",
+      "full_name": "Ngoc Dau Huy",
+      "country_code": "VNM",
+      "age_group": "M40-44",
+      "gender": "M",
+      "status": "FINISHER",
+      "swim": "1:15:21",
+      "bike": "5:21:51",
+      "run": "4:09:16",
+      "finish": "10:57:01",
+      "t1": null,
+      "t2": null,
+      "bib": "212",
+      "source_rank_id": null,
+      "ironman_event_id": null,
+      "ironman_contact_id": null,
+      "contact_candidate": "8074A865-6949-45E3-8001-F8112582B798",
+      "contact_profile": "https://unpace.cc/en/athlete/8074a865-6949-45e3-8001-f8112582b798/ngoc-dau-huy",
+      "contact_verified_public": true,
+      "history": [
+        {
+          "race_name": "2026 IRONMAN Vietnam",
+          "finish": "11:05:45"
+        },
+        {
+          "race_name": "2025 IRONMAN 70.3 Phu Quoc",
+          "finish": "5:26:15"
+        }
+      ],
+      "sources": [
+        "https://unpace.cc/en/race/ironman-western-australia/2026",
+        "https://besttriathlon.vn/athlete/a61a24c4-e072-44d8-88c1-47df32744a72",
+        "https://www.sportsplits.com/races/ironman-western-australia-2026",
+        "https://unpace.cc/en/athlete/8074a865-6949-45e3-8001-f8112582b798/ngoc-dau-huy"
+      ],
+      "notes": "SportSplits tổng thời gian khớp; thứ hạng khác UNPACE, chưa dùng."
+    },
+    {
+      "race_key": "western-australia",
+      "full_name": "Thinh Nguyen",
+      "country_code": "VNM",
+      "age_group": "M40-44",
+      "gender": "M",
+      "status": "FINISHER",
+      "swim": "1:27:50",
+      "bike": "5:37:21",
+      "run": "3:53:06",
+      "finish": "11:10:52",
+      "t1": null,
+      "t2": null,
+      "bib": null,
+      "source_rank_id": null,
+      "ironman_event_id": null,
+      "ironman_contact_id": null,
+      "contact_candidate": null,
+      "contact_profile": null,
+      "contact_verified_public": false,
+      "history": [],
+      "sources": [
+        "https://unpace.cc/en/race/ironman-western-australia/2026",
+        "https://besttriathlon.vn/athlete/6b1b6842-1773-4278-b7a3-e4157d465be3",
+        "https://unpace.cc/en/athlete/0d42239e-751f-4796-999f-a67de5ab1124/thinh-nguyen-le"
+      ],
+      "notes": "Hồ sơ công khai Thinh Nguyen 0D42239E-751F-4796-999F-A67DE5AB1124 xuất hiện M35-39 vào 2026 và không có kết quả WA mới. KHÔNG ghép theo tên."
+    },
+    {
+      "race_key": "western-australia",
+      "full_name": "Nguyen Quach",
+      "country_code": "VNM",
+      "age_group": "M30-34",
+      "gender": "M",
+      "status": "FINISHER",
+      "swim": "1:34:08",
+      "bike": "5:26:15",
+      "run": "4:09:18",
+      "finish": "11:29:28",
+      "t1": null,
+      "t2": null,
+      "bib": null,
+      "source_rank_id": null,
+      "ironman_event_id": null,
+      "ironman_contact_id": null,
+      "contact_candidate": null,
+      "contact_profile": null,
+      "contact_verified_public": false,
+      "history": [],
+      "sources": [
+        "https://unpace.cc/en/race/ironman-western-australia/2026"
+      ],
+      "notes": ""
+    },
+    {
+      "race_key": "western-australia",
+      "full_name": "Bui Binh",
+      "country_code": "VNM",
+      "age_group": "M40-44",
+      "gender": "M",
+      "status": "FINISHER",
+      "swim": "1:50:42",
+      "bike": "5:46:52",
+      "run": "4:07:34",
+      "finish": "12:01:46",
+      "t1": null,
+      "t2": null,
+      "bib": null,
+      "source_rank_id": null,
+      "ironman_event_id": null,
+      "ironman_contact_id": null,
+      "contact_candidate": null,
+      "contact_profile": null,
+      "contact_verified_public": false,
+      "history": [],
+      "sources": [
+        "https://unpace.cc/en/race/ironman-western-australia/2026"
+      ],
+      "notes": ""
+    },
+    {
+      "race_key": "western-australia",
+      "full_name": "Anh Van",
+      "country_code": "VNM",
+      "age_group": "M45-49",
+      "gender": "M",
+      "status": "FINISHER",
+      "swim": "1:17:45",
+      "bike": "5:43:50",
+      "run": "5:21:22",
+      "finish": "12:43:09",
+      "t1": null,
+      "t2": null,
+      "bib": null,
+      "source_rank_id": null,
+      "ironman_event_id": null,
+      "ironman_contact_id": null,
+      "contact_candidate": "94733416-BB42-4105-8253-E5ED8EACE320",
+      "contact_profile": "https://unpace.cc/en/athlete/94733416-bb42-4105-8253-e5ed8eace320/anh-van",
+      "contact_verified_public": false,
+      "history": [
+        {
+          "race_name": "2026 IRONMAN Vietnam",
+          "finish": "13:27:15"
+        },
+        {
+          "race_name": "2023 IRONMAN 70.3 Phu Quoc",
+          "finish": "6:05:12"
+        }
+      ],
+      "sources": [
+        "https://unpace.cc/en/race/ironman-western-australia/2026",
+        "https://unpace.cc/en/athlete/94733416-bb42-4105-8253-e5ed8eace320/anh-van"
+      ],
+      "notes": ""
+    },
+    {
+      "race_key": "western-australia",
+      "full_name": "Minh Truong Tran",
+      "country_code": "VNM",
+      "age_group": "M45-49",
+      "gender": "M",
+      "status": "FINISHER",
+      "swim": "1:25:40",
+      "bike": "6:56:33",
+      "run": "5:52:39",
+      "finish": "14:31:30",
+      "t1": null,
+      "t2": null,
+      "bib": null,
+      "source_rank_id": null,
+      "ironman_event_id": null,
+      "ironman_contact_id": null,
+      "contact_candidate": "E63069E4-39E9-4063-9360-529D543D826E",
+      "contact_profile": "https://unpace.cc/en/athlete/e63069e4-39e9-4063-9360-529d543d826e/minh-truong-tran",
+      "contact_verified_public": false,
+      "history": [
+        {
+          "race_name": "2026 IRONMAN 70.3 Hengqin",
+          "finish": "5:47:27"
+        },
+        {
+          "race_name": "2024 IRONMAN Western Australia",
+          "finish": "11:57:07"
+        }
+      ],
+      "sources": [
+        "https://unpace.cc/en/race/ironman-western-australia/2026",
+        "https://unpace.cc/en/athlete/e63069e4-39e9-4063-9360-529d543d826e/minh-truong-tran"
+      ],
+      "notes": ""
+    },
+    {
+      "race_key": "western-australia",
+      "full_name": "Duc Le Anh",
+      "country_code": "VNM",
+      "age_group": "M50-54",
+      "gender": "M",
+      "status": "FINISHER",
+      "swim": "1:53:00",
+      "bike": "6:31:08",
+      "run": "6:21:12",
+      "finish": "15:23:22",
+      "t1": null,
+      "t2": null,
+      "bib": null,
+      "source_rank_id": null,
+      "ironman_event_id": null,
+      "ironman_contact_id": null,
+      "contact_candidate": null,
+      "contact_profile": null,
+      "contact_verified_public": false,
+      "history": [],
+      "sources": [
+        "https://unpace.cc/en/race/ironman-western-australia/2026"
+      ],
+      "notes": ""
+    },
+    {
+      "race_key": "la-quinta",
+      "full_name": "Minh Khang Le",
+      "country_code": "VNM",
+      "age_group": "M25-29",
+      "gender": "M",
+      "status": "DNF",
+      "swim": "0:55:31",
+      "bike": "3:13:42",
+      "run": null,
+      "finish": null,
+      "t1": null,
+      "t2": null,
+      "bib": null,
+      "source_rank_id": null,
+      "ironman_event_id": null,
+      "ironman_contact_id": null,
+      "contact_candidate": null,
+      "contact_profile": null,
+      "contact_verified_public": false,
+      "history": [],
+      "sources": [
+        "https://unpace.cc/race/ironman-70-3-la-quinta/2026"
+      ],
+      "notes": ""
+    },
+    {
+      "race_key": "la-quinta",
+      "full_name": "Tien Dinh",
+      "country_code": "VNM",
+      "age_group": "M40-44",
+      "gender": "M",
+      "status": "DNS",
+      "swim": null,
+      "bike": null,
+      "run": null,
+      "finish": null,
+      "t1": null,
+      "t2": null,
+      "bib": null,
+      "source_rank_id": null,
+      "ironman_event_id": null,
+      "ironman_contact_id": null,
+      "contact_candidate": null,
+      "contact_profile": null,
+      "contact_verified_public": false,
+      "history": [],
+      "sources": [
+        "https://unpace.cc/race/ironman-70-3-la-quinta/2026"
+      ],
+      "notes": ""
+    },
+    {
+      "race_key": "bahrain",
+      "full_name": "Thinh Phan Quang",
+      "country_code": "VNM",
+      "age_group": "M30-34",
+      "gender": "M",
+      "status": "DNF",
+      "swim": "1:17:15",
+      "bike": "2:54:52",
+      "run": "2:54:46",
+      "finish": null,
+      "t1": null,
+      "t2": null,
+      "bib": null,
+      "source_rank_id": null,
+      "ironman_event_id": null,
+      "ironman_contact_id": null,
+      "contact_candidate": "D3EC5E92-6B3C-402B-BCC9-58112332E239",
+      "contact_profile": "https://unpace.cc/en/athlete/d3ec5e92-6b3c-402b-bcc9-58112332e239/thinh-phan-quang",
+      "contact_verified_public": false,
+      "history": [
+        {
+          "race_name": "2024 IRONMAN 70.3 Phu Quoc",
+          "finish": "6:44:10"
+        },
+        {
+          "race_name": "2024 IRONMAN 70.3 Langkawi",
+          "finish": "7:25:30"
+        }
+      ],
+      "sources": [
+        "https://unpace.cc/en/race/ironman-70-3-bahrain/2026",
+        "https://unpace.cc/en/athlete/d3ec5e92-6b3c-402b-bcc9-58112332e239/thinh-phan-quang"
+      ],
+      "notes": "Nguồn đánh dấu DNF dù có split chạy; không suy diễn thành FINISHER."
+    },
+    {
+      "race_key": "florida",
+      "full_name": "Ryan Tran",
+      "country_code": "VNM",
+      "age_group": "M18-24",
+      "gender": "M",
+      "status": "DNF",
+      "swim": null,
+      "bike": null,
+      "run": null,
+      "finish": null,
+      "t1": null,
+      "t2": null,
+      "bib": null,
+      "source_rank_id": null,
+      "ironman_event_id": null,
+      "ironman_contact_id": null,
+      "contact_candidate": null,
+      "contact_profile": null,
+      "contact_verified_public": false,
+      "history": [],
+      "sources": [
+        "https://unpace.cc/race/ironman-70-3-florida/2026"
+      ],
+      "notes": ""
+    }
+  ]
+}
