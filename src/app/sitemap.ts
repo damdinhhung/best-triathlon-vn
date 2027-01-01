@@ -17,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   // 2. Dynamic Athlete Routes
-  const { data: athletes } = await supabase.from('athletes').select('id');
+  const { data: athletes } = await supabase.from('athletes').select('id').is('profile_merged_with', null);
   const athleteRoutes: MetadataRoute.Sitemap = (athletes || []).map((athlete) => ({
     url: `${baseUrl}/athlete/${athlete.id}`,
     lastModified: new Date(),

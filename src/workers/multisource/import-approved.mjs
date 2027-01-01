@@ -30,7 +30,7 @@ export function checkPlan(plan, live) {
   for (const x of plan.results) {
     if (!plan.races.some(r => r.external_race_key === x.race_key)) stop('Kết quả không thuộc giải nào trong kế hoạch: ' + x.name);
     const a = live.athletes.find(z => z.id === x.row.athlete_id);
-    if (!a || !same(a.ironman_contact_id, x.contact_id) || a.full_name !== x.expected_name || a.gender !== x.expected_gender || a.country_code !== 'VN') stop('Hồ sơ VĐV đã thay đổi: ' + x.name);
+    if (!a || a.profile_merged_with || !same(a.ironman_contact_id, x.contact_id) || a.full_name !== x.expected_name || a.gender !== x.expected_gender || a.country_code !== 'VN') stop('Hồ sơ VĐV đã thay đổi: ' + x.name);
     const pair = x.race_key + x.row.athlete_id;
     if (seen.has(pair)) stop('Kết quả trùng trong kế hoạch: ' + x.name);
     seen.add(pair);
@@ -81,7 +81,7 @@ async function cli() {
   const { createClient } = await import('@supabase/supabase-js');
   const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
   const live = {
-    athletes: await readAll(db, 'athletes', 'id,full_name,gender,country_code,ironman_contact_id'),
+    athletes: await readAll(db, 'athletes', 'id,full_name,gender,country_code,ironman_contact_id,profile_merged_with'),
     races: await readAll(db, 'races', '*'),
     results: await readAll(db, 'results', 'id,athlete_id,race_id,source_rank_id,external_result_key,external_source_url,time_in_seconds,status,age_group,bib,' + TIMES.join(',')),
   };

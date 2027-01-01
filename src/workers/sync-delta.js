@@ -48,7 +48,11 @@ async function getCounts() {
 }
 
 async function loadDb() {
-  const dbAthletes = await fetchAll(() => supabase.from('athletes').select('id, full_name, ironman_contact_id').not('ironman_contact_id', 'is', null));
+  const dbAthletes = await fetchAll(() => supabase.from('athletes').select('id, full_name, ironman_contact_id, profile_merged_with').not('ironman_contact_id', 'is', null));
+  // Keep every contact for discovery, but attach results to the canonical profile.
+  for (const athlete of dbAthletes) {
+    if (athlete.profile_merged_with) athlete.id = athlete.profile_merged_with;
+  }
   const dbRaces = await fetchAll(() => supabase.from('races').select('id, race_year, ironman_event_id'));
   const dbResults = await fetchAll(() => supabase.from('results').select('athlete_id, race_id, source_rank_id'));
   return {
@@ -238,6 +242,14 @@ async function apply() {
   const affected = new Set(plan.newResults.map(e => Number(e.race.event_date?.slice(0, 4) || plan.year)));
   if (allRaces.some(r => r.external_race_key && affected.has(Number(r.race_year)))) {
     throw new Error('Có giải đa nguồn trong năm cần nhập. Hưng cần đối chiếu mã IRONMAN trước khi chạy sync:apply.');
+  }
+  // A scan made before a profile merge can still point at an alias.
+  const { athleteByContact } = await loadDb();
+  for (const { athlete } of plan.newResults) {
+    const current = athleteByContact.get(athlete.contact_id.toLowerCase());
+    if (current && athlete.athlete_id !== current.id) {
+      throw new Error('Hồ sơ đã thay đổi. Hãy quét và duyệt lại trước khi ghi.');
+    }
   }
   const before = await getCounts();
 

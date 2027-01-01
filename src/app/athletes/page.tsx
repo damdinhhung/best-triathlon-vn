@@ -1,3 +1,4 @@
+import hiddenIds from '@/lib/athlete-directory-hidden.json';
 import { createClient } from '@supabase/supabase-js';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -11,8 +12,17 @@ async function getAthletes(page: number, q?: string) {
 
   let query = supabase
     .from('athletes')
-    .select('*', { count: 'exact' })
-    .eq('country_code', 'VN');
+    .select('id, full_name, gender, results!inner(id, races!inner(distance_type))', { count: 'exact' })
+    .not('id', 'in', `(${hiddenIds.join(',')})`)
+    .not('full_name', 'is', null)
+    .neq('full_name', '')
+    .not('full_name', 'ilike', 'Athlete Unknown')
+    .eq('results.status', 'FINISHER')
+    .gt('results.time_in_seconds', 0)
+    .in('results.races.distance_type', ['140.6', '70.3', 'Olympic', 'Sprint'])
+    .neq('results.race_id', '0402e6a9-ac1a-4b4a-8028-f2a0882fcbb2')
+    .eq('country_code', 'VN')
+    .is('profile_merged_with', null);
   
   if (q) {
     query = query.ilike('full_name', `%${q}%`);
@@ -20,21 +30,11 @@ async function getAthletes(page: number, q?: string) {
 
   const { data, count } = await query.order('full_name').range(from, to);
 
-  // Get race count for each athlete
-  const athletes = data || [];
-  const athletesWithStats = await Promise.all(
-    athletes.map(async (athlete) => {
-      const { count: raceCount } = await supabase
-        .from('results')
-        .select('id', { count: 'exact', head: true })
-        .eq('athlete_id', athlete.id)
-        .not('time_in_seconds', 'is', null)
-        .gt('time_in_seconds', 0);
-      return { ...athlete, race_count: raceCount || 0 };
-    })
-  );
-
-  return { data: athletesWithStats, total: count || 0 };
+  const athletes = (data || []).map(athlete => ({
+    ...athlete,
+    race_count: athlete.results.length,
+  }));
+  return { data: athletes, total: count || 0 };
 }
 
 export default async function AthletesPage({ searchParams }: { searchParams: Promise<{ page?: string; q?: string }> }) {
