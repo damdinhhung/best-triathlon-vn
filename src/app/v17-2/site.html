@@ -549,6 +549,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .podium-1{font-size:30px}
 #listPage:has(#listHead th:nth-child(10)) .review-table{min-width:1120px}
 .honor-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+</style><style>
+#honorPage .honor-hero,#honorPage .honor-card-top{color:#fff;background:linear-gradient(115deg,#151310,#33261b)}
+#honorPage .honor-card-top h2 a{color:#ffe2a0;overflow-wrap:anywhere}
+#honorMode{font:inherit;font-size:16px;color:#172a38;background:white;padding:10px 12px;max-width:100%;border:1px solid #a99a83;border-radius:6px}
+#honorPage .honor-record{width:100%;table-layout:fixed;min-width:0}
+#honorPage .honor-record th:first-child{width:21%}
+#honorPage .honor-record tbody th{background:#faf6ed;color:#44301b;font-weight:750}
+#honorPage .honor-record :is(td,th){white-space:normal;min-width:0;overflow-wrap:anywhere;vertical-align:middle;text-align:left;padding:14px}
+.honor-entry{display:flex;flex-direction:column;gap:6px;line-height:1.4}
+.honor-entry .honor-event-name{color:#183950;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#honorPage .honor-entry .honor-meta{display:block;margin:0;font-size:14px;color:#515963;font-variant-numeric:tabular-nums}
+.honor-meta time,.honor-meta b{white-space:nowrap}
+@media(max-width:720px){
+ #honorPage .honor-card-top{display:flex;flex-direction:column;align-items:stretch}
+ #honorPage .honor-card-top>div{min-width:0}
+ #honorPage .honor-record :is(tbody,tr,td,th){display:block;width:100%;min-width:0}
+ #honorPage .honor-record thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #honorPage .honor-record td:before{content:attr(data-label);display:block;font-size:13px;color:#69512c;font-weight:700;margin-bottom:4px}
+ #honorPage .honor-record tbody th{background:#efe4cb}
+}
 </style></head>
 <body>
 <nav><div class="inner"><a class="logo" href="#rank"><span class="brand-main"><b>BEST</b> TRIATHLON VIỆT NAM</span></a><div class="nav-links"><a href="#rank">BXH</a><a href="#athletes">VĐV</a><a href="#races">GIẢI ĐẤU</a><a href="#honor">VINH DANH</a><a href="#request">YÊU CẦU</a><a href="#donate" class="nav-donate">DONATE</a></div></div></nav>
@@ -1460,10 +1480,16 @@ function buildHonors(data,mode){
 }
 const honorDate=d=>d?d.split('-').reverse().join('/'):'—';
 function honorLabel(h){return h.rank===1?'Thứ nhất':h.rank===2?'Thứ hai':h.rank===3?'Thứ ba':'Thứ '+h.rank}
-function honorRace(r,showDistance=false){return r?(showDistance?'<strong class="honor-distance">IRONMAN '+esc(r.d)+'</strong> ':'')+local('race',r.race,r.name)+'<small>'+honorDate(r.date)+' · '+fmt(r.seconds)+'</small>':'—';}
+function honorRace(r){
+ if(!r)return '—';
+ const title=local('race',r.race,r.name,'honor-event-name');
+ const date=honorDate(r.date);
+ const time=fmt(r.seconds);
+ return '<div class="honor-entry">'+title+'<small class="honor-meta"> <time datetime="'+esc(r.date)+'">'+esc(date)+'</time> · <b>'+time+'</b></small></div>';
+}
 function honorCard(a,kind){
- const rows=CONTINENTS.map(([k,vi])=>{const g=a.groups[k];return '<tr><td><strong>'+esc(vi)+'</strong></td><td>'+honorRace(g?.first)+'</td><td>'+honorRace(g?.best[kind])+'</td></tr>';}).join('');
- return '<article class="honor-card"><div class="honor-card-top"><div><span class="honor-kicker">'+esc(honorLabel(a).toUpperCase())+(a.tied?' · ĐỒNG HẠNG':'')+' · '+esc(HONOR_MODES[kind])+'</span><h2>'+local('athlete',a.id,a.name)+'</h2><p>Hoàn thành 5/5 châu lục: <strong>'+honorDate(a.completion)+'</strong></p></div><button class="btn honor-button" data-honor-id="'+esc(a.id)+'" data-honor-mode="'+kind+'">Tải chứng nhận vinh danh</button></div><div class="tablewrap"><table class="honor-record"><thead><tr><th>Châu lục</th><th>Giải hoàn thành đầu tiên</th><th>PB từng cự ly</th></tr></thead><tbody>'+rows+'</tbody></table></div></article>';
+ const rows=CONTINENTS.map(([k,vi])=>{const g=a.groups[k];return '<tr><th scope="row">'+esc(vi)+'</th><td data-label="Giải hoàn thành đầu tiên">'+honorRace(g?.first)+'</td><td data-label="PB IRONMAN '+esc(kind)+'">'+honorRace(g?.best[kind])+'</td></tr>';}).join('');
+ return '<article class="honor-card"><div class="honor-card-top"><div><span class="honor-kicker">'+esc(honorLabel(a).toUpperCase())+(a.tied?' · ĐỒNG HẠNG':'')+' · '+esc(HONOR_MODES[kind])+'</span><h2>'+local('athlete',a.id,a.name)+'</h2><p>Hoàn thành 5/5 châu lục: <strong>'+honorDate(a.completion)+'</strong></p></div><button class="btn honor-button" data-honor-id="'+esc(a.id)+'" data-honor-mode="'+kind+'">Tải chứng nhận vinh danh</button></div><div class="tablewrap"><table class="honor-record"><thead><tr><th>Châu lục</th><th>Giải hoàn thành đầu tiên</th><th>PB IRONMAN '+esc(kind)+' trên châu lục</th></tr></thead><tbody>'+rows+'</tbody></table></div></article>';
 }
 function renderHonors(){
  mode='honor';$('profilePage').hidden=true;$('listPage').hidden=true;$('honorPage').hidden=false;$('honorMode').value=honorMode;
