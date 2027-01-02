@@ -45,3 +45,16 @@ Người ngoài chỉ đọc được 3 bảng chính (RLS). Khóa trong `.env.l
 Email trong git (`git config user.email`) phải khớp với một tài khoản GitHub, nếu không Vercel sẽ chặn bản deploy (`Blocked`).
 
 Trên máy, trang `/races` mở rất chậm vì đếm kết quả riêng cho từng giải. Trên site thật mất vài giây.
+
+### Bảo vệ dữ liệu V17.2
+
+Trang chủ và /v17-2 vẫn gửi toàn bộ kết quả công khai cho trình duyệt.
+Bộ lọc User-Agent và robots.txt chỉ hạn chế các trình thu thập phổ biến.
+Khi duyệt Preview, kiểm tra trình duyệt mở cả hai đường dẫn và thử tìm VĐV,
+tra kết quả, mở Vinh danh. Kiểm tra cả yêu cầu bị từ chối (403).
+
+Trước khi triển khai, đặt REVALIDATE_SECRET ngẫu nhiên ít nhất 32 ký tự
+trên Vercel, riêng cho mỗi môi trường. Chuyển công cụ làm mới cache sang
+POST /api/revalidate với Authorization: Bearer <REVALIDATE_SECRET> từ máy chủ.
+GET trả 405. Thiếu cấu hình trả 503, sai thông tin trả 401.
+Dữ liệu V17.2 vẫn tự làm mới sau 120 giây khi có truy cập.
